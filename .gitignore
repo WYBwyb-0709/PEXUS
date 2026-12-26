@@ -1,0 +1,19 @@
+# Rust
+/target/
+**/*.rs.bk
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+
+# 大体积数据/权重全部不入库（release 附件分发）
+/data/*
+!/data/pexus/
+/data/pexus/*
+!/data/pexus/pexus_socius_core.gguf
+!/data/model_registry.json
+
+# 其它缓存
+*.parquet
+.DS_Store

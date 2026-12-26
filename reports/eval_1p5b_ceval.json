@@ -1,0 +1,1138 @@
+{
+  "model": "data/qwen/qwen2.5-coder-1.5b-q8.gguf",
+  "batch": true,
+  "mcq": {
+    "n": 100,
+    "accuracy": 0.47,
+    "majority_vote_accuracy": 0.47,
+    "by_subject": {
+      "college_programming": {
+        "n": 37,
+        "correct": 18,
+        "accuracy": 0.4865
+      },
+      "computer_architecture": {
+        "n": 21,
+        "correct": 10,
+        "accuracy": 0.4762
+      },
+      "computer_network": {
+        "n": 19,
+        "correct": 10,
+        "accuracy": 0.5263
+      },
+      "discrete_mathematics": {
+        "n": 4,
+        "correct": 0,
+        "accuracy": 0.0
+      },
+      "operating_system": {
+        "n": 19,
+        "correct": 9,
+        "accuracy": 0.4737
+      }
+    },
+    "tasks": [
+      {
+        "samples": [
+          {
+            "pred": "B",
+            "correct": true,
+            "output": "B\nB选项正确。当采用"
+          }
+        ],
+        "subject": "college_programming",
+        "expected": "B"
+      },
+      {
+        "samples": [
+          {
+            "pred": "C",
+            "correct": true,
+            "output": "C\n解析：银行系统涉及多个"
+          }
+        ],
+        "subject": "college_programming",
+        "expected": "C"
+      },
+      {
+        "samples": [
+          {
+            "pred": "C",
+            "correct": false,
+            "output": "C\n```python\n# 解释"
+          }
+        ],
+        "subject": "college_programming",
+        "expected": "B"
+      },
+      {
+        "samples": [
+          {
+            "pred": "C",
+            "correct": false,
+            "output": "C\n解析：C选项是正确的"
+          }
+        ],
+        "subject": "college_programming",
+        "expected": "B"
+      },
+      {
+        "samples": [
+          {
+            "pred": "B",
+            "correct": false,
+            "output": "B\nB选项是正确的。程序"
+          }
+        ],
+        "subject": "college_programming",
+        "expected": "D"
+      },
+      {
+        "samples": [
+          {
+            "pred": "C",
+            "correct": true,
+            "output": "C\n解析：哈希查找是一种"
+          }
+        ],
+        "subject": "college_programming",
+        "expected": "C"
+      },
+      {
+        "samples": [
+          {
+            "pred": "C",
+            "correct": true,
+            "output": "C\nC. 选项C正确"
+          }
+        ],
+        "subject": "college_programming",
+        "expected": "C"
+      },
+      {
+        "samples": [
+          {
+            "pred": "D",
+            "correct": false,
+            "output": "D\nA/B/C/D\n答案"
+          }
+        ],
+        "subject": "college_programming",
+        "expected": "B"
+      },
+      {
+        "samples": [
+          {
+            "pred": "C",
+            "correct": false,
+            "output": "C\n解析：一个连通无"
+          }
+        ],
+        "subject": "college_programming",
+        "expected": "A"
+      },
+      {
+        "samples": [
+          {
+            "pred": "C",
+            "correct": true,
+            "output": "C\nA. 在 main 函数"
+          }
+        ],
+        "subject": "college_programming",
+        "expected": "C"
+      },
+      {
+        "samples": [
+          {
+            "pred": "A",
+            "correct": false,
+            "output": "A\nA. 必须连续"
+          }
+        ],
+        "subject": "college_programming",
+        "expected": "D"
+      },
+      {
+        "samples": [
+          {
+            "pred": "D",
+            "correct": true,
+            "output": "D\n解析：在C++中"
+          }
+        ],
+        "subject": "college_programming",
+        "expected": "D"
+      },
+      {
+        "samples": [
+          {
+            "pred": "C",
+            "correct": false,
+            "output": "C\nA选项：A[1"
+          }
+        ],
+        "subject": "college_programming",
+        "expected": "D"
+      },
+      {
+        "samples": [
+          {
+            "pred": "B",
+            "correct": true,
+            "output": "B\nB选项体现了面向对象的"
+          }
+        ],
+        "subject": "college_programming",
+        "expected": "B"
+      },
+      {
+        "samples": [
+          {
+            "pred": "C",
+            "correct": true,
+            "output": "C\nA选项：120"
+          }
+        ],
+        "subject": "college_programming",
+        "expected": "C"
+      },
+      {
+        "samples": [
+          {
+            "pred": "D",
+            "correct": true,
+            "output": "D\n解析：数据封装是面向"
+          }
+        ],
+        "subject": "college_programming",
+        "expected": "D"
+      },
+      {
+        "samples": [
+          {
+            "pred": "C",
+            "correct": false,
+            "output": "C\n解析：在顺序表中"
+          }
+        ],
+        "subject": "college_programming",
+        "expected": "B"
+      },
+      {
+        "samples": [
+          {
+            "pred": "C",
+            "correct": false,
+            "output": "C\nA/B/C/D\n答案"
+          }
+        ],
+        "subject": "college_programming",
+        "expected": "A"
+      },
+      {
+        "samples": [
+          {
+            "pred": "C",
+            "correct": true,
+            "output": "C\n为了确定输出结果，我们需要"
+          }
+        ],
+        "subject": "college_programming",
+        "expected": "C"
+      },
+      {
+        "samples": [
+          {
+            "pred": "D",
+            "correct": false,
+            "output": "D\nA选项是顺序结构的优点"
+          }
+        ],
+        "subject": "college_programming",
+        "expected": "A"
+      },
+      {
+        "samples": [
+          {
+            "pred": "C",
+            "correct": false,
+            "output": "C\n解析：完全二叉树"
+          }
+        ],
+        "subject": "college_programming",
+        "expected": "A"
+      },
+      {
+        "samples": [
+          {
+            "pred": "D",
+            "correct": true,
+            "output": "D\n堆是一种数据结构，它"
+          }
+        ],
+        "subject": "college_programming",
+        "expected": "D"
+      },
+      {
+        "samples": [
+          {
+            "pred": "C",
+            "correct": false,
+            "output": "C\nA/B/C/D\n```"
+          }
+        ],
+        "subject": "college_programming",
+        "expected": "B"
+      },
+      {
+        "samples": [
+          {
+            "pred": "B",
+            "correct": false,
+            "output": "B\nA/B/C/D\n答案"
+          }
+        ],
+        "subject": "college_programming",
+        "expected": "A"
+      },
+      {
+        "samples": [
+          {
+            "pred": "B",
+            "correct": true,
+            "output": "B\nB选项表示后进先"
+          }
+        ],
+        "subject": "college_programming",
+        "expected": "B"
+      },
+      {
+        "samples": [
+          {
+            "pred": "C",
+            "correct": false,
+            "output": "C\n栈S和队Q的"
+          }
+        ],
+        "subject": "college_programming",
+        "expected": "B"
+      },
+      {
+        "samples": [
+          {
+            "pred": "A",
+            "correct": true,
+            "output": "A\nA.类模版提供"
+          }
+        ],
+        "subject": "college_programming",
+        "expected": "A"
+      },
+      {
+        "samples": [
+          {
+            "pred": "C",
+            "correct": false,
+            "output": "C\nA选项错误，因为AV"
+          }
+        ],
+        "subject": "college_programming",
+        "expected": "D"
+      },
+      {
+        "samples": [
+          {
+            "pred": "B",
+            "correct": true,
+            "output": "B\n解析：算法的时间复杂度"
+          }
+        ],
+        "subject": "college_programming",
+        "expected": "B"
+      },
+      {
+        "samples": [
+          {
+            "pred": "C",
+            "correct": false,
+            "output": "C\nA选项是带一个整"
+          }
+        ],
+        "subject": "college_programming",
+        "expected": "A"
+      },
+      {
+        "samples": [
+          {
+            "pred": "C",
+            "correct": true,
+            "output": "C\n解析：基数排序是一种排序"
+          }
+        ],
+        "subject": "college_programming",
+        "expected": "C"
+      },
+      {
+        "samples": [
+          {
+            "pred": "C",
+            "correct": false,
+            "output": "C\nA. 随机"
+          }
+        ],
+        "subject": "college_programming",
+        "expected": "A"
+      },
+      {
+        "samples": [
+          {
+            "pred": "B",
+            "correct": true,
+            "output": "B\nA选项是错误的，"
+          }
+        ],
+        "subject": "college_programming",
+        "expected": "B"
+      },
+      {
+        "samples": [
+          {
+            "pred": "B",
+            "correct": true,
+            "output": "B\n解析：C++中的函数"
+          }
+        ],
+        "subject": "college_programming",
+        "expected": "B"
+      },
+      {
+        "samples": [
+          {
+            "pred": "B",
+            "correct": true,
+            "output": "B\nB。将邻接数组"
+          }
+        ],
+        "subject": "college_programming",
+        "expected": "B"
+      },
+      {
+        "samples": [
+          {
+            "pred": "B",
+            "correct": false,
+            "output": "B\nA/B/C/D\n答案"
+          }
+        ],
+        "subject": "college_programming",
+        "expected": "D"
+      },
+      {
+        "samples": [
+          {
+            "pred": "B",
+            "correct": false,
+            "output": "B\n解析：线性链表"
+          }
+        ],
+        "subject": "college_programming",
+        "expected": "A"
+      },
+      {
+        "samples": [
+          {
+            "pred": "B",
+            "correct": true,
+            "output": "B\n解析：指令中地址编码"
+          }
+        ],
+        "subject": "computer_architecture",
+        "expected": "B"
+      },
+      {
+        "samples": [
+          {
+            "pred": "B",
+            "correct": false,
+            "output": "B\nB选项是正确的。中断"
+          }
+        ],
+        "subject": "computer_architecture",
+        "expected": "A"
+      },
+      {
+        "samples": [
+          {
+            "pred": "B",
+            "correct": true,
+            "output": "B\nB选项正确。计算机系统的"
+          }
+        ],
+        "subject": "computer_architecture",
+        "expected": "B"
+      },
+      {
+        "samples": [
+          {
+            "pred": "C",
+            "correct": true,
+            "output": "C\n解析：DMA（Direct Memory"
+          }
+        ],
+        "subject": "computer_architecture",
+        "expected": "C"
+      },
+      {
+        "samples": [
+          {
+            "pred": "B",
+            "correct": false,
+            "output": "B\n解析：LRU（Least"
+          }
+        ],
+        "subject": "computer_architecture",
+        "expected": "A"
+      },
+      {
+        "samples": [
+          {
+            "pred": "C",
+            "correct": false,
+            "output": "C\n为了确定运行程序P所"
+          }
+        ],
+        "subject": "computer_architecture",
+        "expected": "B"
+      },
+      {
+        "samples": [
+          {
+            "pred": "B",
+            "correct": true,
+            "output": "B\nB选项是正确的。总"
+          }
+        ],
+        "subject": "computer_architecture",
+        "expected": "B"
+      },
+      {
+        "samples": [
+          {
+            "pred": "C",
+            "correct": false,
+            "output": "C\n计算机的指令系统的功能是"
+          }
+        ],
+        "subject": "computer_architecture",
+        "expected": "D"
+      },
+      {
+        "samples": [
+          {
+            "pred": "B",
+            "correct": false,
+            "output": "B\n解析：按工作方式分"
+          }
+        ],
+        "subject": "computer_architecture",
+        "expected": "D"
+      },
+      {
+        "samples": [
+          {
+            "pred": "C",
+            "correct": true,
+            "output": "C\n解析：海明码是一种"
+          }
+        ],
+        "subject": "computer_architecture",
+        "expected": "C"
+      },
+      {
+        "samples": [
+          {
+            "pred": "B",
+            "correct": true,
+            "output": "B\n微型计算机的发展以微处理器"
+          }
+        ],
+        "subject": "computer_architecture",
+        "expected": "B"
+      },
+      {
+        "samples": [
+          {
+            "pred": "B",
+            "correct": true,
+            "output": "B\n解析：一个10位"
+          }
+        ],
+        "subject": "computer_architecture",
+        "expected": "B"
+      },
+      {
+        "samples": [
+          {
+            "pred": "B",
+            "correct": true,
+            "output": "B\n解析：子程序调用"
+          }
+        ],
+        "subject": "computer_architecture",
+        "expected": "B"
+      },
+      {
+        "samples": [
+          {
+            "pred": "C",
+            "correct": true,
+            "output": "C\n解析：计算机字长3"
+          }
+        ],
+        "subject": "computer_architecture",
+        "expected": "C"
+      },
+      {
+        "samples": [
+          {
+            "pred": "C",
+            "correct": false,
+            "output": "C\n答案解释：单地址双"
+          }
+        ],
+        "subject": "computer_architecture",
+        "expected": "D"
+      },
+      {
+        "samples": [
+          {
+            "pred": "D",
+            "correct": false,
+            "output": "D\n答案解释：中断发生时"
+          }
+        ],
+        "subject": "computer_architecture",
+        "expected": "A"
+      },
+      {
+        "samples": [
+          {
+            "pred": "C",
+            "correct": false,
+            "output": "C\n解析：在计算机编程中"
+          }
+        ],
+        "subject": "computer_architecture",
+        "expected": "A"
+      },
+      {
+        "samples": [
+          {
+            "pred": "B",
+            "correct": true,
+            "output": "B\nB选项表示补码和"
+          }
+        ],
+        "subject": "computer_architecture",
+        "expected": "B"
+      },
+      {
+        "samples": [
+          {
+            "pred": "C",
+            "correct": false,
+            "output": "C\nA选项是错误的，"
+          }
+        ],
+        "subject": "computer_architecture",
+        "expected": "A"
+      },
+      {
+        "samples": [
+          {
+            "pred": "C",
+            "correct": false,
+            "output": "C\n答案解释：通用寄存在"
+          }
+        ],
+        "subject": "computer_architecture",
+        "expected": "D"
+      },
+      {
+        "samples": [
+          {
+            "pred": "C",
+            "correct": false,
+            "output": "C\n答案解释：微程序是"
+          }
+        ],
+        "subject": "computer_architecture",
+        "expected": "A"
+      },
+      {
+        "samples": [
+          {
+            "pred": "B",
+            "correct": false,
+            "output": "B\n解析：使用位填充方法"
+          }
+        ],
+        "subject": "computer_network",
+        "expected": "C"
+      },
+      {
+        "samples": [
+          {
+            "pred": "B",
+            "correct": false,
+            "output": "B\n答案解释：在80"
+          }
+        ],
+        "subject": "computer_network",
+        "expected": "C"
+      },
+      {
+        "samples": [
+          {
+            "pred": "B",
+            "correct": false,
+            "output": "B\nB选项正确，TCP端"
+          }
+        ],
+        "subject": "computer_network",
+        "expected": "C"
+      },
+      {
+        "samples": [
+          {
+            "pred": "C",
+            "correct": true,
+            "output": "C\nA选项是正确的，TCP"
+          }
+        ],
+        "subject": "computer_network",
+        "expected": "C"
+      },
+      {
+        "samples": [
+          {
+            "pred": "B",
+            "correct": false,
+            "output": "B\n解析：根据题目信息，"
+          }
+        ],
+        "subject": "computer_network",
+        "expected": "D"
+      },
+      {
+        "samples": [
+          {
+            "pred": "C",
+            "correct": false,
+            "output": "C\nUDP协议是一种无连接的"
+          }
+        ],
+        "subject": "computer_network",
+        "expected": "D"
+      },
+      {
+        "samples": [
+          {
+            "pred": "C",
+            "correct": true,
+            "output": "C\n解析：数据链路层"
+          }
+        ],
+        "subject": "computer_network",
+        "expected": "C"
+      },
+      {
+        "samples": [
+          {
+            "pred": "D",
+            "correct": true,
+            "output": "D\nTCP“三次握手”过程"
+          }
+        ],
+        "subject": "computer_network",
+        "expected": "D"
+      },
+      {
+        "samples": [
+          {
+            "pred": "C",
+            "correct": true,
+            "output": "C\nA选项是错误的，"
+          }
+        ],
+        "subject": "computer_network",
+        "expected": "C"
+      },
+      {
+        "samples": [
+          {
+            "pred": "B",
+            "correct": false,
+            "output": "B\n解析：传输层的面向"
+          }
+        ],
+        "subject": "computer_network",
+        "expected": "D"
+      },
+      {
+        "samples": [
+          {
+            "pred": "B",
+            "correct": true,
+            "output": "B\nB选项采用链路状态"
+          }
+        ],
+        "subject": "computer_network",
+        "expected": "B"
+      },
+      {
+        "samples": [
+          {
+            "pred": "C",
+            "correct": true,
+            "output": "C\nA选项是错误的，"
+          }
+        ],
+        "subject": "computer_network",
+        "expected": "C"
+      },
+      {
+        "samples": [
+          {
+            "pred": "B",
+            "correct": true,
+            "output": "B\nA选项正确，电路交换"
+          }
+        ],
+        "subject": "computer_network",
+        "expected": "B"
+      },
+      {
+        "samples": [
+          {
+            "pred": "A",
+            "correct": true,
+            "output": "A\n解析：局域网络与"
+          }
+        ],
+        "subject": "computer_network",
+        "expected": "A"
+      },
+      {
+        "samples": [
+          {
+            "pred": "B",
+            "correct": false,
+            "output": "B\n解析：局域网的"
+          }
+        ],
+        "subject": "computer_network",
+        "expected": "D"
+      },
+      {
+        "samples": [
+          {
+            "pred": "C",
+            "correct": true,
+            "output": "C\n解析：HTTP1协议中"
+          }
+        ],
+        "subject": "computer_network",
+        "expected": "C"
+      },
+      {
+        "samples": [
+          {
+            "pred": "B",
+            "correct": false,
+            "output": "B\nUDP报头部长度为2"
+          }
+        ],
+        "subject": "computer_network",
+        "expected": "A"
+      },
+      {
+        "samples": [
+          {
+            "pred": "C",
+            "correct": false,
+            "output": "C\n解析：主机乙仅正确"
+          }
+        ],
+        "subject": "computer_network",
+        "expected": "B"
+      },
+      {
+        "samples": [
+          {
+            "pred": "C",
+            "correct": true,
+            "output": "C\n解析：后退N帧"
+          }
+        ],
+        "subject": "computer_network",
+        "expected": "C"
+      },
+      {
+        "samples": [
+          {
+            "pred": "B",
+            "correct": true,
+            "output": "B\n解析：在Unix系统中"
+          }
+        ],
+        "subject": "operating_system",
+        "expected": "B"
+      },
+      {
+        "samples": [
+          {
+            "pred": "D",
+            "correct": true,
+            "output": "D\nA. 需要"
+          }
+        ],
+        "subject": "operating_system",
+        "expected": "D"
+      },
+      {
+        "samples": [
+          {
+            "pred": "B",
+            "correct": true,
+            "output": "B\n解析：Unix打开文件机构"
+          }
+        ],
+        "subject": "operating_system",
+        "expected": "B"
+      },
+      {
+        "samples": [
+          {
+            "pred": "B",
+            "correct": false,
+            "output": "B\nB选项正确。在虚拟"
+          }
+        ],
+        "subject": "operating_system",
+        "expected": "D"
+      },
+      {
+        "samples": [
+          {
+            "pred": "C",
+            "correct": false,
+            "output": "C\n解析：早期采用交换技术和"
+          }
+        ],
+        "subject": "operating_system",
+        "expected": "A"
+      },
+      {
+        "samples": [
+          {
+            "pred": "B",
+            "correct": false,
+            "output": "B\n解析：段式存储管理"
+          }
+        ],
+        "subject": "operating_system",
+        "expected": "D"
+      },
+      {
+        "samples": [
+          {
+            "pred": "D",
+            "correct": true,
+            "output": "D\nA/B/C/D\n答案"
+          }
+        ],
+        "subject": "operating_system",
+        "expected": "D"
+      },
+      {
+        "samples": [
+          {
+            "pred": "C",
+            "correct": false,
+            "output": "C\n解析：passwd命令位于Unix"
+          }
+        ],
+        "subject": "operating_system",
+        "expected": "A"
+      },
+      {
+        "samples": [
+          {
+            "pred": "D",
+            "correct": false,
+            "output": "D\n解析：Linux存储管理的特点"
+          }
+        ],
+        "subject": "operating_system",
+        "expected": "B"
+      },
+      {
+        "samples": [
+          {
+            "pred": "B",
+            "correct": false,
+            "output": "B\n解析：Windows_20"
+          }
+        ],
+        "subject": "operating_system",
+        "expected": "D"
+      },
+      {
+        "samples": [
+          {
+            "pred": "A",
+            "correct": true,
+            "output": "A\n解析：在Unix中，"
+          }
+        ],
+        "subject": "operating_system",
+        "expected": "A"
+      },
+      {
+        "samples": [
+          {
+            "pred": "B",
+            "correct": true,
+            "output": "B\nB选项是设计批处理"
+          }
+        ],
+        "subject": "operating_system",
+        "expected": "B"
+      },
+      {
+        "samples": [
+          {
+            "pred": "C",
+            "correct": true,
+            "output": "C\nA. 文件保密的目的是"
+          }
+        ],
+        "subject": "operating_system",
+        "expected": "C"
+      },
+      {
+        "samples": [
+          {
+            "pred": "B",
+            "correct": false,
+            "output": "B\nB选项表示回到用户家"
+          }
+        ],
+        "subject": "operating_system",
+        "expected": "D"
+      },
+      {
+        "samples": [
+          {
+            "pred": "C",
+            "correct": false,
+            "output": "C\nA. 选项A是"
+          }
+        ],
+        "subject": "operating_system",
+        "expected": "D"
+      },
+      {
+        "samples": [
+          {
+            "pred": "C",
+            "correct": false,
+            "output": "C\n解析：操作系统中应用最多"
+          }
+        ],
+        "subject": "operating_system",
+        "expected": "B"
+      },
+      {
+        "samples": [
+          {
+            "pred": "C",
+            "correct": false,
+            "output": "C\n解析：中断和 DMA在"
+          }
+        ],
+        "subject": "operating_system",
+        "expected": "B"
+      },
+      {
+        "samples": [
+          {
+            "pred": "C",
+            "correct": true,
+            "output": "C\n解析：在请求分页"
+          }
+        ],
+        "subject": "operating_system",
+        "expected": "C"
+      },
+      {
+        "samples": [
+          {
+            "pred": "D",
+            "correct": true,
+            "output": "D\nA.设备中断\nC"
+          }
+        ],
+        "subject": "operating_system",
+        "expected": "D"
+      },
+      {
+        "samples": [
+          {
+            "pred": "C",
+            "correct": false,
+            "output": "C\n为了确定集合中与$\\"
+          }
+        ],
+        "subject": "discrete_mathematics",
+        "expected": "B"
+      },
+      {
+        "samples": [
+          {
+            "pred": "C",
+            "correct": false,
+            "output": "C\n为了确定命题“虽然天气"
+          }
+        ],
+        "subject": "discrete_mathematics",
+        "expected": "A"
+      },
+      {
+        "samples": [
+          {
+            "pred": "B",
+            "correct": false,
+            "output": "B\n为了确定哪个选项是正确的"
+          }
+        ],
+        "subject": "discrete_mathematics",
+        "expected": "D"
+      },
+      {
+        "samples": [
+          {
+            "pred": "B",
+            "correct": false,
+            "output": "B\n为了确定哪个选项是错误"
+          }
+        ],
+        "subject": "discrete_mathematics",
+        "expected": "C"
+      }
+    ]
+  }
+}

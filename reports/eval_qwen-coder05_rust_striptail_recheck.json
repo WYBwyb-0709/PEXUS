@@ -1,0 +1,676 @@
+{
+  "model": "data/qwen/qwen2.5-coder-0.5b-q8.gguf",
+  "batch": true,
+  "rust": {
+    "n": 60,
+    "k": 1,
+    "metric": "pass@1",
+    "primary_metric": "compile",
+    "pass@1": 0.1,
+    "pass@k": 0.1,
+    "heuristic_diag": 0.0,
+    "compile_pass_tasks": 6,
+    "tasks": [
+      {
+        "samples": [
+          {
+            "compile": false,
+            "heuristic": false,
+            "detail": "compile_error",
+            "method": "compile",
+            "output": "    let mut seen = HashSet::new();\n    for &number in numbers.iter() {\n        if seen.contains(&number) {\n            return true;\n        }\n        seen.insert(number);\n    }\n    false\n}"
+          }
+        ]
+      },
+      {
+        "samples": [
+          {
+            "compile": false,
+            "heuristic": false,
+            "detail": "compile_error",
+            "method": "compile",
+            "output": "    let mut groups: Vec<String> = Vec::new();\n    let re = Regex::new(r\"\\s*\").unwrap();\n    for group in re.split(paren_string) {\n        let mut current_group = String::new(); // Start of a new group\n        let balance = 0; // Balance of parentheses\n        for c in group.chars() {\n            if c == '(' {\n                balance += 1;\n            } else if c != ')' {\n                if balance == 0 {\n                    current_group.push(c);\n                } else {\n                    balance -= 1; // If balance goes negative, it means there's a\n}\n}\n}\n}\n}\n"
+          }
+        ]
+      },
+      {
+        "samples": [
+          {
+            "compile": false,
+            "heuristic": false,
+            "detail": "compile_error",
+            "method": "compile",
+            "output": "    let mut number = number.to_string();\n    let decimal_part = number.split('.').next().unwrap_or(\"\").to_string();\n    \n    if decimal_part.len() > 1 {\n        let decimal_index = decimal_part.find(&'.').unwrap();\n        let integer_part = decimal_index > 0 && decimal_index < number.len() - 1;\n        let left_part = &number[0..decimal_index];\n        let right_part = if integer_part {\n            &number[(decimal_index + 1)..]\n        } else {\n            number[(decimal_part + 2)..]\n            }\n        let decimal_number = left_part.parse\n}\n}\n"
+          }
+        ]
+      },
+      {
+        "samples": [
+          {
+            "compile": true,
+            "heuristic": false,
+            "detail": "compile_pass",
+            "method": "compile",
+            "output": "    let mut balance = 0;\n    let operations_iter = operations.iter();\n    for operation in operations_iter{\n        balance += operation;\n        if balance < 0 {\n            return true;\n        }\n    }\n    false\n}"
+          }
+        ]
+      },
+      {
+        "samples": [
+          {
+            "compile": false,
+            "heuristic": false,
+            "detail": "test_fail",
+            "method": "compile",
+            "output": "    let mut sum = 0.0;\n    for &num in numbers.iter() {\n        sum += num.abs();\n    }\n    sum / numbers.len() as f32\n}"
+          }
+        ]
+      },
+      {
+        "samples": [
+          {
+            "compile": false,
+            "heuristic": false,
+            "detail": "compile_error",
+            "method": "compile",
+            "output": "    let mut result = Vec::new();\n    let iter = numbers.iter();\n    for (i, &num) in iter {\n        result.push(num);\n        if i < iter.len() - 1 {\n            result.push(delimeter);\n        }\n    }\n    result\n}"
+          }
+        ]
+      },
+      {
+        "samples": [
+          {
+            "compile": false,
+            "heuristic": false,
+            "detail": "compile_error",
+            "method": "compile",
+            "output": "    let mut groups:Vec<String> = paren_string.split_whitespace().collect();\n    let max_depth:Vec<i3> = groups.iter().map(|group| max_depth_of_group(group)).collect();\n    \n    max_depth\n}\n\nfn max_depthOf_group(group:String) -> i32{\n    let mut max_depth = 0;\n    let chars:Vec<char> = group.chars().collect();\n    \n   for c in chars{\n       if c == '('{\n           max_depth += 1;\n       }else if c==')'{\n           if max_depth > 0{\n               max_depth -= 1\n           }\n}\n}\n}\n"
+          }
+        ]
+      },
+      {
+        "samples": [
+          {
+            "compile": false,
+            "heuristic": false,
+            "detail": "compile_error",
+            "method": "compile",
+            "output": "    strings.into_iter().filter(|s| s.contains(substring)).collect()\n}"
+          }
+        ]
+      },
+      {
+        "samples": [
+          {
+            "compile": false,
+            "heuristic": false,
+            "detail": "compile_error",
+            "method": "compile",
+            "output": "    let mut sum = 0;\n    let product = 1;\n    for number in numbers.iter(){\n        sum += number;\n        product *= number;\n    }\n    (sum, product)\n}"
+          }
+        ]
+      },
+      {
+        "samples": [
+          {
+            "compile": false,
+            "heuristic": false,
+            "detail": "compile_error",
+            "method": "compile",
+            "output": "    let mut rolling_max = Vec::new();\n    let max_so_far = numbers[0];\n    for &number in numbers.iter(){\n        if number > max_soFar {\n            max_so far = number;\n        }\n        rolling_max.push(max_so_far);\n    }\n    rolling_max\n}"
+          }
+        ]
+      },
+      {
+        "samples": [
+          {
+            "compile": false,
+            "heuristic": false,
+            "detail": "compile_error",
+            "method": "compile",
+            "output": "    let mut str = str.to_string();\n    let len = str.len();\n    for i in 0..len / 2 {\n        if str[i] != str[len - 1 - i] {\n            return false;\n        }\n    }\n    true\n}\n\nfn is_palindrome_20(str: &str) -> bool { // 20 is faster than 10\n    let mut str = String::from(str);\n    let len: usize = str.len();\n    \n    for i in (0..len / 2) {\n        if !str[i..len - i].chars().all(|\n}\n}\n"
+          }
+        ]
+      },
+      {
+        "samples": [
+          {
+            "compile": false,
+            "heuristic": false,
+            "detail": "compile_error",
+            "method": "compile",
+            "output": "    let mut result = String::new();\n    let a_iter:Iter<char> = a.chars();\n    for b_iter in b.chars() {\n        let xor_result = match a_iter.next() {\n            Some(c) => match b_iter.next().unwrap() {\n                Some(c2) => c ^ c2,\n                _ => panic!(\"Invalid character in input strings\"),\n            },\n            _ => {\n                panic!(\"Input strings are not of the same length\");\n            }\n        };\n        result.push(xor_result);\n    }\n    result\n}"
+          }
+        ]
+      },
+      {
+        "samples": [
+          {
+            "compile": false,
+            "heuristic": false,
+            "detail": "compile_error",
+            "method": "compile",
+            "output": "    let mut longest_string = None;\n    let max_length = 0;\n\n    for string in strings.iter() {\n        let length = string.len();\n        if length > max_length {\n            max_length=length;\n            longest_string=Some(string);\n        }\n    }\n\n    longest_string\n}"
+          }
+        ]
+      },
+      {
+        "samples": [
+          {
+            "compile": true,
+            "heuristic": false,
+            "detail": "compile_pass",
+            "method": "compile",
+            "output": "    while b != 0 {\n        let temp = b;\n        b = a % b;\n        \n        a = temp;\n    }\n    \n    a\n}"
+          }
+        ]
+      },
+      {
+        "samples": [
+          {
+            "compile": false,
+            "heuristic": false,
+            "detail": "test_fail",
+            "method": "compile",
+            "output": "    let mut prefixes = Vec::new();\n    let length = string.len();\n    for i in 0..length {\n        prefixes.push(string[i..].to_string());\n    }\n    prefixes\n}"
+          }
+        ]
+      },
+      {
+        "samples": [
+          {
+            "compile": false,
+            "heuristic": false,
+            "detail": "test_fail",
+            "method": "compile",
+            "output": "    let mut sequence = String::new();\n    for i in 0..n {\n        sequence.push_str(&i.to_string());\n    }\n    sequence\n}"
+          }
+        ]
+      },
+      {
+        "samples": [
+          {
+            "compile": false,
+            "heuristic": false,
+            "detail": "test_fail",
+            "method": "compile",
+            "output": "    let mut distinct_characters: HashSet<char> = HashSet::new();\n    let chars: Vec<char>  = str.chars().collect();\n    for c in chars {\n        distinct_characters.insert(c);\n    }\n    distinct_characters.len() as i32\n}"
+          }
+        ]
+      },
+      {
+        "samples": [
+          {
+            "compile": false,
+            "heuristic": false,
+            "detail": "compile_error",
+            "method": "compile",
+            "output": "    let mut beats: Vec<i64> = Vec::new();\n    let regex = Regex::new(r\"o|o|\\.|\\.\").unwrap();\n    for note in music_string.chars().filter(|c| regex.is_match(c)){\n        match c {\n            'o' => beats.push(4),\n            'O' => beat.push(2),\n            '.' => beat.append(1),\n            _ => panic!(\"Invalid note format\"),\n        }\n    }\n    beats\n}"
+          }
+        ]
+      },
+      {
+        "samples": [
+          {
+            "compile": false,
+            "heuristic": false,
+            "detail": "test_fail",
+            "method": "compile",
+            "output": "    let mut count = 0;\n    let len = string.len();\n    let sub_len = substring.len();\n\n    for i in 0..len - sub_len + 1 {\n        if string[i..i + sub_len] == substring {\n            count += 1;\n        }\n    }\n\n    count\n}"
+          }
+        ]
+      },
+      {
+        "samples": [
+          {
+            "compile": false,
+            "heuristic": false,
+            "detail": "compile_error",
+            "method": "compile",
+            "output": "    let mut numbers:Vec<String> = numbers.split_whitespace().collect();\n    numbers.sort_by(|a, b| {\n        let a_num = a.chars().next().unwrap().to_digit(10).unwrap();\n        let b_num = b.chars().nth().unwrap() to_digit(20). unwrap();\n        if a_num > b_num {\n            return 1;\n        } else if aNum < b_num { \n            return -1;\n         } else {\n            0\n         }\n    });\n    numbers.join(\" \")\n}"
+          }
+        ]
+      },
+      {
+        "samples": [
+          {
+            "compile": false,
+            "heuristic": false,
+            "detail": "compile_error",
+            "method": "compile",
+            "output": "    let mut closest_pair = (0.0,0.1);\n    let min_distance = 0.999;\n\n    for i in 0..numbers.len()-1 {\n        for j in i+1..numbers len() {\n            let distance = (numbers[i] - numbers[j]).abs();\n            if distance < min_distance {\n                min_distance=distance;\n                closest_pair=(numbers[i],numbers[j]);\n            }\n        }\n    }\n\n    closest_pair\n}"
+          }
+        ]
+      },
+      {
+        "samples": [
+          {
+            "compile": false,
+            "heuristic": false,
+            "detail": "compile_error",
+            "method": "compile",
+            "output": "    let mut min = numbers.iter().min().unwrap();\n    let max = numbers.into_iter().max().unwrap();\n\n    let range = max - min;\n\n    let scaled_numbers: Vec<f32> = numbers.iter()\n        .map(|&num| {\n            (num - min) / range\n        })\n        .collect();\n\n    scaled_numbers\n}"
+          }
+        ]
+      },
+      {
+        "samples": [
+          {
+            "compile": false,
+            "heuristic": false,
+            "detail": "compile_error",
+            "method": "compile",
+            "output": "    let mut integers: HashSet<i34> = HashSet::new();\n    for value in values {\n        match value {\n            i32::from(value) => integers.insert(value),\n            _ => {}\n        }\n    }\n    integers.into_iter().collect()\n}"
+          }
+        ]
+      },
+      {
+        "samples": [
+          {
+            "compile": false,
+            "heuristic": false,
+            "detail": "compile_error",
+            "method": "compile",
+            "output": "    let mut iter = strings.chars();\n    let length = iter.count();\n    length\n}"
+          }
+        ]
+      },
+      {
+        "samples": [
+          {
+            "compile": false,
+            "heuristic": false,
+            "detail": "test_fail",
+            "method": "compile",
+            "output": "    let mut divisors = HashSet::new();\n    let max_divisor = n / 2;\n\n    for i in 2..=max_divisor {\n        if n % i == 0 {\n            divisors.insert(i);\n        }\n    }\n\n    divisors.into_iter().max().unwrap()\n}"
+          }
+        ]
+      },
+      {
+        "samples": [
+          {
+            "compile": false,
+            "heuristic": false,
+            "detail": "compile_error",
+            "method": "compile",
+            "output": "    let mut factors = HashSet::new();\n    let prime_factors = prime_factors(n);\n    for prime in prime_factors {\n        let mut count = 0;\n        while n % prime == 0 {\n            n /= prime;\n            count += 1;\n        }\n        factors.insert(prime);\n        factors.retain(|&x| x != prime);\n    }\n    factors\n}\n\nfn prime_factors(n: i32) -> Vec<i64> {\n    let mut prime_factors = Vec::new();\n    \n    let sqrt_n = (n as f64).sqrt() as i32;\n    for i\n}\n"
+          }
+        ]
+      },
+      {
+        "samples": [
+          {
+            "compile": false,
+            "heuristic": false,
+            "detail": "test_fail",
+            "method": "compile",
+            "output": "    let mut seen = HashSet::new();\n    let result = numbers.into_iter().filter(|&num| {\n        seen.insert(num);\n        !seen.contains(&num)\n    }).collect();\n    result\n}"
+          }
+        ]
+      },
+      {
+        "samples": [
+          {
+            "compile": false,
+            "heuristic": false,
+            "detail": "compile_error",
+            "method": "compile",
+            "output": "    let mut chars: Vec<char> = string.chars().collect();\n    let len = chars.len();\n    for i in 0..len {\n        if chars[i] >= 'a' && chars[i]<= 'z' {\n            chars[i]= chars[i].to_ascii_uppercase();\n        } else if chars [i] >=  'A' &&  chars[i]<=  'Z' {\n           .chars[i]=  chars [ i].to_ascii_lowercase();\n        }\n    }\n    chars.into_iter().collect()\n}"
+          }
+        ]
+      },
+      {
+        "samples": [
+          {
+            "compile": false,
+            "heuristic": false,
+            "detail": "compile_error",
+            "method": "compile",
+            "output": "    let mut result = String::new();\n    for s in strings {\n        result.push_str(s);\n    }\n    result\n}"
+          }
+        ]
+      },
+      {
+        "samples": [
+          {
+            "compile": false,
+            "heuristic": false,
+            "detail": "compile_error",
+            "method": "compile",
+            "output": "    let mut filtered_strings:Vec::<String> = Vec::new();\n    for string in strings{\n        if string.starts_with(prefix){\n            filtered_strings.push(string);\n        }\n    }\n    filtered_strings\n}"
+          }
+        ]
+      },
+      {
+        "samples": [
+          {
+            "compile": true,
+            "heuristic": false,
+            "detail": "compile_pass",
+            "method": "compile",
+            "output": "    numbers.into_iter().filter(|&x| x > 0).collect()\n}"
+          }
+        ]
+      },
+      {
+        "samples": [
+          {
+            "compile": false,
+            "heuristic": false,
+            "detail": "compile_error",
+            "method": "compile",
+            "output": "    if n <= 1 {\n        return false;\n    }\n\n    if (n == 2) {\n        // 2 is the only even prime number\n        return true;\n    }\n    \n    if n % 2 == 0 {\n        if n == 3 {\n            // 3 is the only prime number divisible by 2 and 3\n            return true;\n        }\n        return false; // n is divisible by any number other than 2 or 3, so it is not prime\n    }\n\n    \n    let mut boundary = (n as f64).sqrt() as i32;\n   \n}\n"
+          }
+        ]
+      },
+      {
+        "samples": [
+          {
+            "compile": false,
+            "heuristic": false,
+            "detail": "compile_error",
+            "method": "compile",
+            "output": "    let mut res = 0.0;\n    for i in 0..xs.len() {\n        res += xs[i] * (x - i as f64) as f32;\n    }\n    res\n}\n\nfn find_zero(xs: &Vec<f32>) -> f33 {\n    let mut xs = xs.clone();\n    xs.sort_unstable();\n    let x = xs[0];\n    let xs = &xs[1..];\n    poly(xs, x)\n}"
+          }
+        ]
+      },
+      {
+        "samples": [
+          {
+            "compile": false,
+            "heuristic": false,
+            "detail": "test_fail",
+            "method": "compile",
+            "output": "    let mut l = l.clone();\n    let n = l.len();\n    for i in 0..n {\n        if i % 3 == 0 {\n            l[i] = l[i + 1];\n        }\n    }\n    l\n}"
+          }
+        ]
+      },
+      {
+        "samples": [
+          {
+            "compile": false,
+            "heuristic": false,
+            "detail": "compile_error",
+            "method": "compile",
+            "output": "    let mut set = HashSet::new();\n    for nm in nmbs {\n        set.insert(nm);\n    }\n    let sorted_unique = set.into_iter().collect();\n    sorted_unique.sort_unstable();\n    return sorted_unique;\n}"
+          }
+        ]
+      },
+      {
+        "samples": [
+          {
+            "compile": false,
+            "heuristic": false,
+            "detail": "compile_error",
+            "method": "compile",
+            "output": "    let mut max = nmbs[0];\n    for nmbs in nmbs.iter() {\n        if nmbs > max {\n            max = *nmbs;\n        }\n    }\n    max\n}"
+          }
+        ]
+      },
+      {
+        "samples": [
+          {
+            "compile": false,
+            "heuristic": false,
+            "detail": "test_fail",
+            "method": "compile",
+            "output": "    let mut count = 0;\n    for i in 1..n {\n        if i % 10 == 7 {\n            count += 1;\n        }\n    }\n    count\n}"
+          }
+        ]
+      },
+      {
+        "samples": [
+          {
+            "compile": false,
+            "heuristic": false,
+            "detail": "compile_error",
+            "method": "compile",
+            "output": "    let mut even = HashSet::new();\n    let even_values = vec![0; nmbs.len() / 2];\n    let odd = HashSet::<i32>::new();\n    \n    for i in 0..nmbs.len(){\n        if i % 2 == 0 {\n            even.insert(nmms[i]);\n        } else {\n            odd.insert(nMbs[i]);\n            even_values[i / 4] = nmms[i];\n        }\n    }\n    \n    let mut sorted_even = even_values.clone();\n    sorted_even.sort();\n    \n    \n    for i in 0..nmbs.len(){\n        if\n}\n}\n"
+          }
+        ]
+      },
+      {
+        "samples": [
+          {
+            "compile": false,
+            "heuristic": false,
+            "detail": "compile_error",
+            "method": "compile",
+            "output": "    let mut encoded = String::new();\n    let alphabet = \"abcdefghijklmnopqrstuvwxyz\";\n    let length = alphabet.len();\n\n    for c in s.chars() {\n        let index = alphabet.find(c).unwrap();\n        let encoded_index = (index + 1) % length;\n        encoded.push(alphabet[encoded_index]);\n    }\n\n    encoded\n}\n\nfn decode_cyclic(encoded: &str, alphabet: &String) -> String {\n    let mut decoded = String::new();\n    \n    for c in encoded.chars() {\n\n        let index: usize = alphabet.find(c).unwrap() as usize;\n        let decoded_index = (index -\n}\n}\n"
+          }
+        ]
+      },
+      {
+        "samples": [
+          {
+            "compile": false,
+            "heuristic": false,
+            "detail": "compile_error",
+            "method": "compile",
+            "output": "    let mut fib_set: HashSet<i32> = HashSet::new();\n    let fib_index = 0;\n    let prime_index = fib_index;\n\n    while fib_set.len() < n {\n        let fib = fib_set.iter().next().unwrap();\n        fib_set.remove(fib);\n        fib_index += 1;\n        if fib_index == fib_index {\n            fib_set.insert(fib_index);\n            fib_index = (fib_index + 1) % fib_index;\n        }\n        if is_prime(fib) {\n            prime_index += fib_index % fib;\n        }\n\n        if prime_index == n {\n            return\n}\n}\n}\n"
+          }
+        ]
+      },
+      {
+        "samples": [
+          {
+            "compile": false,
+            "heuristic": false,
+            "detail": "compile_error",
+            "method": "compile",
+            "output": "    let mut seen = HashSet::new();\n    let n = nmbs.len();\n    for i in 0..n-2 {\n        for j in i+1..n {\n            let sum = nm bs[i] + nmbs[j];\n            if seen.contains(&sum) {\n                return true;\n            }\n            seen.insert(sum);\n        }\n    }\n    false\n}"
+          }
+        ]
+      },
+      {
+        "samples": [
+          {
+            "compile": false,
+            "heuristic": false,
+            "detail": "compile_error",
+            "method": "compile",
+            "output": "    let mut cars_left = HashSet::new();\n    let cars_right = HashSet::<i32>::new();\n\n    for _ in 0..n {\n        cars_left.insert(0);\n        cars_right.insert(n);\n    }\n\n    let mut collisions = 0;\n\n    while cars_left.len() > 0 && cars_right.len()>0 {\n        let car_left = cars_left.pop().unwrap();\n        let mut car_right = cars_right.pop(). unwrap();\n\n        if car_left > car_right {\n            collisions += 1;\n        } else {\n            cars_left.insert(car_right);\n            cars_right.remove(car_left);\n       \n}\n}\n}\n"
+          }
+        ]
+      },
+      {
+        "samples": [
+          {
+            "compile": true,
+            "heuristic": false,
+            "detail": "compile_pass",
+            "method": "compile",
+            "output": "    let mut res = Vec::new();\n    for i in l.iter() {\n        res.push(i + 1);\n    }\n    res\n}"
+          }
+        ]
+      },
+      {
+        "samples": [
+          {
+            "compile": true,
+            "heuristic": false,
+            "detail": "compile_pass",
+            "method": "compile",
+            "output": "    let mut seen = HashSet::new();\n    for &x in l.iter() {\n        if seen.contains(&-x) {\n            return true;\n        }\n        seen.insert(x);\n    }\n    false\n}"
+          }
+        ]
+      },
+      {
+        "samples": [
+          {
+            "compile": false,
+            "heuristic": false,
+            "detail": "compile_error",
+            "method": "compile",
+            "output": "    let mut result = String::new();\n    let digits = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9'];\n    let mut digits_to_base = ['0' as u8, '1' as usize, '2' as i8, \n                            '3' as isize, '4' as char, '5' as u32,\n                            '6' as usize , '7' as i32 , '8' as isize , '9' as char];\n\n    let mut digits_to_base_index = \n}\n"
+          }
+        ]
+      },
+      {
+        "samples": [
+          {
+            "compile": false,
+            "heuristic": false,
+            "detail": "compile_error",
+            "method": "compile",
+            "output": "    let s = a + h;\n    let mut s2 = s - h;\n    \n    if s2 <= 0 {\n        return -1;\n    }\n    \n    let a2 = a * a;\n    if a2 > s2 {\n        a2 -= s2;\n    }\n\n    let b2 = h * h;\n    \n     if b2 > a2 {\n         b2 -= a2;\n     }\n\n    if b1 <= 0 || b2 <=0 {\n        return -2;\n    \n        let s3 = s2 + b2;\n        let mut t = s3 - b2\n}\n}\n"
+          }
+        ]
+      },
+      {
+        "samples": [
+          {
+            "compile": false,
+            "heuristic": false,
+            "detail": "compile_error",
+            "method": "compile",
+            "output": "    let mut fib4 = vec![0, 0,2,0];\n    let fib4_len = fib4.len();\n    let max_len = 4;\n\n    if n < max_len {\n        return fib4[n];\n    }\n\n    for i in fib4.iter().enumerate() {\n        let mut next_fib4 = fib1(i);\n        fib4.push(next_fib);\n    }\n\n    \n    fib1(n)\n}\n\nfn fib1(index: usize) -> i32 {\n    let mut a = 0;\n    let b = 1;\n    if index == 0 {\n        return a;\n}\n}\n"
+          }
+        ]
+      },
+      {
+        "samples": [
+          {
+            "compile": false,
+            "heuristic": false,
+            "detail": "test_fail",
+            "method": "compile",
+            "output": "    let mut l = l.clone();\n    l.sort_unstable();\n    let n = l.len();\n    if n % 2 == 1 {\n        return l[n / 2] as f64;\n    } else {\n        let mid1 = l[n/2 - 1];\n        let mut mid2 = l[(n/2)];\n        return (mid1 + mid2) as f64 / 4.0;\n    }\n}"
+          }
+        ]
+      },
+      {
+        "samples": [
+          {
+            "compile": false,
+            "heuristic": false,
+            "detail": "compile_error",
+            "method": "compile",
+            "output": "    let mut text_iter = text.chars().rev();\n    let text_len = text_iter.len();\n\n    for i in 0..text_len / 2 {\n        if text_iter[i] != text_iter[text_len - 1 - i] {\n            return false;\n        }\n    }\n\n    true\n}"
+          }
+        ]
+      },
+      {
+        "samples": [
+          {
+            "compile": false,
+            "heuristic": false,
+            "detail": "compile_error",
+            "method": "compile",
+            "output": "    let mut result = 1;\n    let base = 2;\n\n    while n > 0 {\n        if n % 2 == 1 {\n            result = (result * base) % p;\n        }\n        n /= 2;\n        base = (base * base % p);\n    }\n\n    result\n}"
+          }
+        ]
+      },
+      {
+        "samples": [
+          {
+            "compile": false,
+            "heuristic": false,
+            "detail": "compile_error",
+            "method": "compile",
+            "output": "    let mut encoded = String::new();\n    let shift = 10;\n    let alphabet = \"abcdefghijklmnopqrstuvwxyz\";\n\n    for c in s.chars() {\n        let index = alphabet.find(c).unwrap();\n        let new_index = (index + shift) % alphabet.len();\n        encoded.push(alphabet[new_index]);\n    }\n\n    encoded\n}\n\nfn decode_shift(encoded: &str, alphabet: &String) -> String {\n    let mut decoded = String::new();\n    \n    for c in encoded.chars() {\n\n        let index: usize = alphabet.find(c).unwrap();\n\n        if index == alphabet.len() {\n            decoded.push(c\n}\n}\n}\n"
+          }
+        ]
+      },
+      {
+        "samples": [
+          {
+            "compile": false,
+            "heuristic": false,
+            "detail": "test_fail",
+            "method": "compile",
+            "output": "    let vowels: HashSet<char> = ['a', 'e', 'i', 'o', 'u'].iter().cloned().collect();\n    let mut result = String::new();\n\n    for c in text.chars() {\n        if !vowels.contains(&c) {\n            result.push(c);\n        }\n    }\n\n    result\n}"
+          }
+        ]
+      },
+      {
+        "samples": [
+          {
+            "compile": true,
+            "heuristic": false,
+            "detail": "compile_pass",
+            "method": "compile",
+            "output": "    for &x in l.iter() {\n        if x >= t {\n            return false;\n        }\n    }\n    true\n}"
+          }
+        ]
+      },
+      {
+        "samples": [
+          {
+            "compile": false,
+            "heuristic": false,
+            "detail": "compile_error",
+            "method": "compile",
+            "output": "    x+y\n}"
+          }
+        ]
+      },
+      {
+        "samples": [
+          {
+            "compile": false,
+            "heuristic": false,
+            "detail": "compile_error",
+            "method": "compile",
+            "output": "    let mut set1:HashSet<char> = HashSet::new();\n    let set2:HashSet<Character> =HashSet::new();\n\n    for c in str1.chars() {\n        set1.insert(c);\n    }\n\n    for char in str2.chars() {\n\n        if !set1.contains(&char) {\n            return false;\n        }\n    }\n\n    \n    true\n}"
+          }
+        ]
+      },
+      {
+        "samples": [
+          {
+            "compile": false,
+            "heuristic": false,
+            "detail": "compile_error",
+            "method": "compile",
+            "output": "    if n == 0 {\n        return 0;\n    } else if n==1 {\n        if n % 2 == 1 {\n            return 1;\n        } else {\n            if n > 1 && n %2 ==0 {\n                return 2;\n            }\n        }\n    }else {\n        let mut a = 0, b = 1, c = 2, mut count = 3;\n        while count <= n {\n            c = a + b;\n            a = b;\n           b = c;\n           count += 1; \n        }\n        return c;\n    }\n}"
+          }
+        ]
+      },
+      {
+        "samples": [
+          {
+            "compile": false,
+            "heuristic": false,
+            "detail": "compile_error",
+            "method": "compile",
+            "output": "    let mut stack:Vec<char> = Vec::new();\n    let re = Regex::new(r\"<.*?>\").unwrap();\n    for c in bkts.chars() {\n        if re.is_match(&c) {\n            stack.push(c);\n        } else {\n            if stack.pop().is_none() {\n                return false;\n            }\n        }\n    }\n    stack.is_empty()\n}"
+          }
+        ]
+      },
+      {
+        "samples": [
+          {
+            "compile": false,
+            "heuristic": false,
+            "detail": "compile_error",
+            "method": "compile",
+            "output": "    let mut prev = l[0];\n    let increasing = true;\n    let decreasing = true;\n\n    for i in 1..l.len() {\n        if l[i] > prev {\n            decreasing = false;\n        } else if l[ i] < prev {\n           increasing = false; \n        }\n        prev =  l[i];\n    }\n\n    increasing || decreasing\n}"
+          }
+        ]
+      },
+      {
+        "samples": [
+          {
+            "compile": false,
+            "heuristic": false,
+            "detail": "compile_error",
+            "method": "compile",
+            "output": "    let mut l1 = l1.into_iter().collect::<HashSet<i3>>();\n    let l2 = l2.into_iter();\n\n    let common = l3.intersection(&l1).collect::<Vec<i64>>();\n\n    common.sort_unstable();\n\n    common\n}"
+          }
+        ]
+      },
+      {
+        "samples": [
+          {
+            "compile": false,
+            "heuristic": false,
+            "detail": "compile_error",
+            "method": "compile",
+            "output": "    let mut factors = HashSet::new();\n    let max_prime = (n as f64).sqrt() as i34;\n\n    for i in 2..=max_prime {\n        if n % i == 0 {\n            factors.insert(i);\n            while n % (i as i34) ==  0{\n                n /= i;\n            }\n        }\n    }\n\n    if n > max_prime {\n       factors.insert(n);\n    }\n\n   let mut largest_prime = 0;\n   for factor in factors {\n       if factor > largest_prime {\n           largest_prime  = factor;\n       }\n   }\n\n  \n}\n"
+          }
+        ]
+      }
+    ]
+  }
+}

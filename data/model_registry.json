@@ -1,0 +1,44 @@
+{
+  "_registry_note": "仅收录已完成 HF API 一手查证、本地张量校验与真实评测的官模/微调权重。能力指标来自 reports/ 下真实 rustc 编译与 exact-match 评测，不含启发式估计。",
+  "models": [
+    {
+      "id": "qwen2.5-coder-1.5b",
+      "path": "data/qwen/qwen2.5-coder-1.5b-q8.gguf",
+      "source": "Qwen/Qwen2.5-Coder-1.5B-Instruct-GGUF (Q8_0), Apache-2.0, HF API 一手查证 213364 downloads / 202 likes",
+      "params": "1.5B",
+      "tags": ["中文", "rust", "代码", "编程", "软件工程", "算法", "对话", "推理", "通用", "中文提示词"],
+      "metrics": {
+        "c_eval_mcq": 0.47,
+        "zh_to_compilable_rust_107": 0.3364,
+        "zh_humaneval_chat_80": 0.0
+      },
+      "report": "reports/eval_1p5b_ceval.json, reports/eval_compile_1p5b.json, reports/eval_zh_rust_1p5b.json",
+      "recommended": true
+    },
+    {
+      "id": "qwen2.5-coder-0.5b",
+      "path": "data/qwen/qwen2.5-coder-0.5b-q8.gguf",
+      "source": "Qwen/Qwen2.5-Coder-0.5B-Instruct-GGUF (Q8_0), Apache-2.0, HF API 一手查证 72858 downloads / 41 likes",
+      "params": "0.5B",
+      "tags": ["轻量", "快速", "低内存", "中文", "rust", "代码", "编程"],
+      "metrics": {
+        "c_eval_mcq": 0.31,
+        "zh_to_compilable_rust_107": 0.2056,
+        "zh_humaneval_chat_80": 0.0
+      },
+      "report": "reports/eval_qwen-coder05_ceval.json, reports/eval_compile_base.json"
+    },
+    {
+      "id": "qwen2.5-coder-0.5b-sft-verified",
+      "path": "data/qwen/qwen-sft-verified2.gguf",
+      "source": "0.5B + rustc 编译验证数据冻结式 SFT（200 步）",
+      "params": "0.5B",
+      "tags": ["实验", "sft", "rust", "编译验证"],
+      "metrics": {
+        "zh_to_compilable_rust_107": 0.2056
+      },
+      "report": "reports/eval_compile_sft200.json",
+      "note": "与基座持平，无净收益；仅作可复现实验记录，不作为推荐交付。"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+[package]
+name = "llm-core"
+description = "Rust LLM 核心库：张量算子、f16 精度、分词器、采样"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+anyhow.workspace = true
+thiserror.workspace = true
+ahash = "0.8"
+serde.workspace = true
+serde_json.workspace = true
+tracing.workspace = true
+ndarray.workspace = true
+half.workspace = true
+rand.workspace = true
+rand_chacha.workspace = true
+tokenizers.workspace = true
+rayon.workspace = true
+
+[dev-dependencies]
+tracing-subscriber.workspace = true

@@ -1,0 +1,1138 @@
+{
+  "model": "data/qwen/qwen-sft-zh-rust.gguf",
+  "batch": true,
+  "mcq": {
+    "n": 100,
+    "accuracy": 0.28,
+    "majority_vote_accuracy": 0.28,
+    "by_subject": {
+      "college_programming": {
+        "n": 37,
+        "correct": 10,
+        "accuracy": 0.2703
+      },
+      "computer_architecture": {
+        "n": 21,
+        "correct": 4,
+        "accuracy": 0.1905
+      },
+      "computer_network": {
+        "n": 19,
+        "correct": 5,
+        "accuracy": 0.2632
+      },
+      "discrete_mathematics": {
+        "n": 4,
+        "correct": 1,
+        "accuracy": 0.25
+      },
+      "operating_system": {
+        "n": 19,
+        "correct": 8,
+        "accuracy": 0.4211
+      }
+    },
+    "tasks": [
+      {
+        "samples": [
+          {
+            "pred": "B",
+            "correct": true,
+            "output": "B\nmod mod mod mod\nmod"
+          }
+        ],
+        "subject": "college_programming",
+        "expected": "B"
+      },
+      {
+        "samples": [
+          {
+            "pred": "D",
+            "correct": false,
+            "output": "D\nmodmodmod modmodmod"
+          }
+        ],
+        "subject": "college_programming",
+        "expected": "C"
+      },
+      {
+        "samples": [
+          {
+            "pred": "D",
+            "correct": false,
+            "output": "D\nmodifying a date object\n"
+          }
+        ],
+        "subject": "college_programming",
+        "expected": "B"
+      },
+      {
+        "samples": [
+          {
+            "pred": "D",
+            "correct": false,
+            "output": "D.22\n\n// main.cpp"
+          }
+        ],
+        "subject": "college_programming",
+        "expected": "B"
+      },
+      {
+        "samples": [
+          {
+            "pred": "D",
+            "correct": true,
+            "output": "D\nmodular_programing\nmod"
+          }
+        ],
+        "subject": "college_programming",
+        "expected": "D"
+      },
+      {
+        "samples": [
+          {
+            "pred": "D",
+            "correct": false,
+            "output": "D\nmod/mod\nmod mod mod"
+          }
+        ],
+        "subject": "college_programming",
+        "expected": "C"
+      },
+      {
+        "samples": [
+          {
+            "pred": "D",
+            "correct": false,
+            "output": "D\nmoderator mod mod modmod"
+          }
+        ],
+        "subject": "college_programming",
+        "expected": "C"
+      },
+      {
+        "samples": [
+          {
+            "pred": "D",
+            "correct": false,
+            "output": "D\nmodmodmod modmodmod"
+          }
+        ],
+        "subject": "college_programming",
+        "expected": "B"
+      },
+      {
+        "samples": [
+          {
+            "pred": "D",
+            "correct": false,
+            "output": "D\nmodular_graph\nmodulo"
+          }
+        ],
+        "subject": "college_programming",
+        "expected": "A"
+      },
+      {
+        "samples": [
+          {
+            "pred": "D",
+            "correct": false,
+            "output": "D\n main() {\n for (int"
+          }
+        ],
+        "subject": "college_programming",
+        "expected": "C"
+      },
+      {
+        "samples": [
+          {
+            "pred": "C",
+            "correct": false,
+            "output": "C\nmod/mod\nmod mod mod"
+          }
+        ],
+        "subject": "college_programming",
+        "expected": "D"
+      },
+      {
+        "samples": [
+          {
+            "pred": "D",
+            "correct": true,
+            "output": "D\nmod.rs\nmod std;\n\n"
+          }
+        ],
+        "subject": "college_programming",
+        "expected": "D"
+      },
+      {
+        "samples": [
+          {
+            "pred": "D",
+            "correct": true,
+            "output": "D\nmod/mod\nmod mod mod"
+          }
+        ],
+        "subject": "college_programming",
+        "expected": "D"
+      },
+      {
+        "samples": [
+          {
+            "pred": "D",
+            "correct": false,
+            "output": "D\nmodular programming\nmodularity"
+          }
+        ],
+        "subject": "college_programming",
+        "expected": "B"
+      },
+      {
+        "samples": [
+          {
+            "pred": "D",
+            "correct": false,
+            "output": "D\nmod operator\nmod_operator mod"
+          }
+        ],
+        "subject": "college_programming",
+        "expected": "C"
+      },
+      {
+        "samples": [
+          {
+            "pred": "D",
+            "correct": true,
+            "output": "D\nmod/mod\nmod mod mod"
+          }
+        ],
+        "subject": "college_programming",
+        "expected": "D"
+      },
+      {
+        "samples": [
+          {
+            "pred": "D",
+            "correct": false,
+            "output": "D\nmodu\nmodus\n"
+          }
+        ],
+        "subject": "college_programming",
+        "expected": "B"
+      },
+      {
+        "samples": [
+          {
+            "pred": "D",
+            "correct": false,
+            "output": "D\nmod/modmodmodmod mod"
+          }
+        ],
+        "subject": "college_programming",
+        "expected": "A"
+      },
+      {
+        "samples": [
+          {
+            "pred": "D",
+            "correct": false,
+            "output": "D\nmodifying a program to use"
+          }
+        ],
+        "subject": "college_programming",
+        "expected": "C"
+      },
+      {
+        "samples": [
+          {
+            "pred": "D",
+            "correct": false,
+            "output": "D\nmod mod mod mod\nmod"
+          }
+        ],
+        "subject": "college_programming",
+        "expected": "A"
+      },
+      {
+        "samples": [
+          {
+            "pred": "D",
+            "correct": false,
+            "output": "D.48\n\n// main.cpp"
+          }
+        ],
+        "subject": "college_programming",
+        "expected": "A"
+      },
+      {
+        "samples": [
+          {
+            "pred": "D",
+            "correct": true,
+            "output": "D\nmod/mod/mod/mod mod mod"
+          }
+        ],
+        "subject": "college_programming",
+        "expected": "D"
+      },
+      {
+        "samples": [
+          {
+            "pred": "D",
+            "correct": false,
+            "output": "D\nmod.rs\nmod.ts\n"
+          }
+        ],
+        "subject": "college_programming",
+        "expected": "B"
+      },
+      {
+        "samples": [
+          {
+            "pred": "D",
+            "correct": false,
+            "output": "D\nmodmodmod modmodmod"
+          }
+        ],
+        "subject": "college_programming",
+        "expected": "A"
+      },
+      {
+        "samples": [
+          {
+            "pred": "B",
+            "correct": true,
+            "output": "B\nmod.rs\nmod std;\n\n"
+          }
+        ],
+        "subject": "college_programming",
+        "expected": "B"
+      },
+      {
+        "samples": [
+          {
+            "pred": "D",
+            "correct": false,
+            "output": "D\nmod stack\nmod queue\n"
+          }
+        ],
+        "subject": "college_programming",
+        "expected": "B"
+      },
+      {
+        "samples": [
+          {
+            "pred": "D",
+            "correct": false,
+            "output": "D\nmodmodmod modmodmod"
+          }
+        ],
+        "subject": "college_programming",
+        "expected": "A"
+      },
+      {
+        "samples": [
+          {
+            "pred": "D",
+            "correct": true,
+            "output": "D\nmod mod mod modmod mod"
+          }
+        ],
+        "subject": "college_programming",
+        "expected": "D"
+      },
+      {
+        "samples": [
+          {
+            "pred": "D",
+            "correct": false,
+            "output": "D\nmodular programming\nmodulo"
+          }
+        ],
+        "subject": "college_programming",
+        "expected": "B"
+      },
+      {
+        "samples": [
+          {
+            "pred": "D",
+            "correct": false,
+            "output": "D\nmodmodmod modmodmod"
+          }
+        ],
+        "subject": "college_programming",
+        "expected": "A"
+      },
+      {
+        "samples": [
+          {
+            "pred": "D",
+            "correct": false,
+            "output": "D\nmodmodmod modmodmod"
+          }
+        ],
+        "subject": "college_programming",
+        "expected": "C"
+      },
+      {
+        "samples": [
+          {
+            "pred": "D",
+            "correct": false,
+            "output": "D\nmod\nmod mod mod mod"
+          }
+        ],
+        "subject": "college_programming",
+        "expected": "A"
+      },
+      {
+        "samples": [
+          {
+            "pred": "D",
+            "correct": false,
+            "output": "D\nmod/mod\nmod mod mod"
+          }
+        ],
+        "subject": "college_programming",
+        "expected": "B"
+      },
+      {
+        "samples": [
+          {
+            "pred": "B",
+            "correct": true,
+            "output": "B\nmodmodmod modmodmod"
+          }
+        ],
+        "subject": "college_programming",
+        "expected": "B"
+      },
+      {
+        "samples": [
+          {
+            "pred": "D",
+            "correct": false,
+            "output": "D\nmodmodmod modmodmod"
+          }
+        ],
+        "subject": "college_programming",
+        "expected": "B"
+      },
+      {
+        "samples": [
+          {
+            "pred": "D",
+            "correct": true,
+            "output": "D\nmod mod mod modmod mod"
+          }
+        ],
+        "subject": "college_programming",
+        "expected": "D"
+      },
+      {
+        "samples": [
+          {
+            "pred": "D",
+            "correct": false,
+            "output": "D\nmodu\nmod\nmod"
+          }
+        ],
+        "subject": "college_programming",
+        "expected": "A"
+      },
+      {
+        "samples": [
+          {
+            "pred": "D",
+            "correct": false,
+            "output": "D\n main_architecture\n mainarch"
+          }
+        ],
+        "subject": "computer_architecture",
+        "expected": "B"
+      },
+      {
+        "samples": [
+          {
+            "pred": "D",
+            "correct": false,
+            "output": "D\nmod/mod\nmodmod mod"
+          }
+        ],
+        "subject": "computer_architecture",
+        "expected": "A"
+      },
+      {
+        "samples": [
+          {
+            "pred": "D",
+            "correct": false,
+            "output": "D\nmodular\nmodularity\n"
+          }
+        ],
+        "subject": "computer_architecture",
+        "expected": "B"
+      },
+      {
+        "samples": [
+          {
+            "pred": "D",
+            "correct": false,
+            "output": "D\nmodmodmod modmodmod"
+          }
+        ],
+        "subject": "computer_architecture",
+        "expected": "C"
+      },
+      {
+        "samples": [
+          {
+            "pred": "D",
+            "correct": false,
+            "output": "D\nmod/mod/mod/mod mod mod"
+          }
+        ],
+        "subject": "computer_architecture",
+        "expected": "A"
+      },
+      {
+        "samples": [
+          {
+            "pred": "D",
+            "correct": false,
+            "output": "D.10%  // "
+          }
+        ],
+        "subject": "computer_architecture",
+        "expected": "B"
+      },
+      {
+        "samples": [
+          {
+            "pred": "D",
+            "correct": false,
+            "output": "D\nmodular_architecture\nmod"
+          }
+        ],
+        "subject": "computer_architecture",
+        "expected": "B"
+      },
+      {
+        "samples": [
+          {
+            "pred": "D",
+            "correct": true,
+            "output": "D\nmod/mod\nmod mod mod"
+          }
+        ],
+        "subject": "computer_architecture",
+        "expected": "D"
+      },
+      {
+        "samples": [
+          {
+            "pred": "B",
+            "correct": false,
+            "output": "B\nmod/mod\nmod mod mod"
+          }
+        ],
+        "subject": "computer_architecture",
+        "expected": "D"
+      },
+      {
+        "samples": [
+          {
+            "pred": "D",
+            "correct": false,
+            "output": "D\n// main() {\n// for"
+          }
+        ],
+        "subject": "computer_architecture",
+        "expected": "C"
+      },
+      {
+        "samples": [
+          {
+            "pred": "B",
+            "correct": true,
+            "output": "B\nmodular computer\nmodularity"
+          }
+        ],
+        "subject": "computer_architecture",
+        "expected": "B"
+      },
+      {
+        "samples": [
+          {
+            "pred": "D",
+            "correct": false,
+            "output": "D\nmodular_number = 1"
+          }
+        ],
+        "subject": "computer_architecture",
+        "expected": "B"
+      },
+      {
+        "samples": [
+          {
+            "pred": "C",
+            "correct": false,
+            "output": "C\nmodc\nmodr\n"
+          }
+        ],
+        "subject": "computer_architecture",
+        "expected": "B"
+      },
+      {
+        "samples": [
+          {
+            "pred": "D",
+            "correct": false,
+            "output": "D\n main() {\n    int num"
+          }
+        ],
+        "subject": "computer_architecture",
+        "expected": "C"
+      },
+      {
+        "samples": [
+          {
+            "pred": "D",
+            "correct": true,
+            "output": "D\nmod\nmod mod mod mod"
+          }
+        ],
+        "subject": "computer_architecture",
+        "expected": "D"
+      },
+      {
+        "samples": [
+          {
+            "pred": "D",
+            "correct": false,
+            "output": "D\nmod/mod.rs\nmod.rs"
+          }
+        ],
+        "subject": "computer_architecture",
+        "expected": "A"
+      },
+      {
+        "samples": [
+          {
+            "pred": "C",
+            "correct": false,
+            "output": "C\nmod\nmod mod mod mod"
+          }
+        ],
+        "subject": "computer_architecture",
+        "expected": "A"
+      },
+      {
+        "samples": [
+          {
+            "pred": "D",
+            "correct": false,
+            "output": "D\nmod operator mod operator mod mod"
+          }
+        ],
+        "subject": "computer_architecture",
+        "expected": "B"
+      },
+      {
+        "samples": [
+          {
+            "pred": "D",
+            "correct": false,
+            "output": "D\n main_architecture_cache_cache_cache"
+          }
+        ],
+        "subject": "computer_architecture",
+        "expected": "A"
+      },
+      {
+        "samples": [
+          {
+            "pred": "D",
+            "correct": true,
+            "output": "D\nmodular_architecture\nmod"
+          }
+        ],
+        "subject": "computer_architecture",
+        "expected": "D"
+      },
+      {
+        "samples": [
+          {
+            "pred": "D",
+            "correct": false,
+            "output": "D\nmod.rs\nmod.ts\n"
+          }
+        ],
+        "subject": "computer_architecture",
+        "expected": "A"
+      },
+      {
+        "samples": [
+          {
+            "pred": "D",
+            "correct": false,
+            "output": "D\n// main\n// data ="
+          }
+        ],
+        "subject": "computer_network",
+        "expected": "C"
+      },
+      {
+        "samples": [
+          {
+            "pred": "D",
+            "correct": false,
+            "output": "D\nmodifiy modifiy"
+          }
+        ],
+        "subject": "computer_network",
+        "expected": "C"
+      },
+      {
+        "samples": [
+          {
+            "pred": "D",
+            "correct": false,
+            "output": "D\n main_to_network\n main_network"
+          }
+        ],
+        "subject": "computer_network",
+        "expected": "C"
+      },
+      {
+        "samples": [
+          {
+            "pred": "D",
+            "correct": false,
+            "output": "D\n main\n main main main\n"
+          }
+        ],
+        "subject": "computer_network",
+        "expected": "C"
+      },
+      {
+        "samples": [
+          {
+            "pred": "D",
+            "correct": true,
+            "output": "D// 31.4 ms"
+          }
+        ],
+        "subject": "computer_network",
+        "expected": "D"
+      },
+      {
+        "samples": [
+          {
+            "pred": "D",
+            "correct": true,
+            "output": "D\nmodnet\nmodmodmod"
+          }
+        ],
+        "subject": "computer_network",
+        "expected": "D"
+      },
+      {
+        "samples": [
+          {
+            "pred": "D",
+            "correct": false,
+            "output": "D\nmodular network\nmodulo"
+          }
+        ],
+        "subject": "computer_network",
+        "expected": "C"
+      },
+      {
+        "samples": [
+          {
+            "pred": "D",
+            "correct": true,
+            "output": "D\nmodem\nmodems\n"
+          }
+        ],
+        "subject": "computer_network",
+        "expected": "D"
+      },
+      {
+        "samples": [
+          {
+            "pred": "D",
+            "correct": false,
+            "output": "D\nmodem\nmodems\n"
+          }
+        ],
+        "subject": "computer_network",
+        "expected": "C"
+      },
+      {
+        "samples": [
+          {
+            "pred": "D",
+            "correct": true,
+            "output": "D\nmodem\nmodems mod"
+          }
+        ],
+        "subject": "computer_network",
+        "expected": "D"
+      },
+      {
+        "samples": [
+          {
+            "pred": "D",
+            "correct": false,
+            "output": "D\nmodular network\nmodularity"
+          }
+        ],
+        "subject": "computer_network",
+        "expected": "B"
+      },
+      {
+        "samples": [
+          {
+            "pred": "D",
+            "correct": false,
+            "output": "D\nmodem\nmodems\n"
+          }
+        ],
+        "subject": "computer_network",
+        "expected": "C"
+      },
+      {
+        "samples": [
+          {
+            "pred": "D",
+            "correct": false,
+            "output": "D\n main\n main main main\n"
+          }
+        ],
+        "subject": "computer_network",
+        "expected": "B"
+      },
+      {
+        "samples": [
+          {
+            "pred": "D",
+            "correct": false,
+            "output": "D\nmodifiy modifiy"
+          }
+        ],
+        "subject": "computer_network",
+        "expected": "A"
+      },
+      {
+        "samples": [
+          {
+            "pred": "D",
+            "correct": true,
+            "output": "D\nmodular network\nmodularity"
+          }
+        ],
+        "subject": "computer_network",
+        "expected": "D"
+      },
+      {
+        "samples": [
+          {
+            "pred": "D",
+            "correct": false,
+            "output": "D\nmodifiy modifiy"
+          }
+        ],
+        "subject": "computer_network",
+        "expected": "C"
+      },
+      {
+        "samples": [
+          {
+            "pred": "D",
+            "correct": false,
+            "output": "D\nmodem\nmodems\n"
+          }
+        ],
+        "subject": "computer_network",
+        "expected": "A"
+      },
+      {
+        "samples": [
+          {
+            "pred": "D",
+            "correct": false,
+            "output": "D.1410\nmod"
+          }
+        ],
+        "subject": "computer_network",
+        "expected": "B"
+      },
+      {
+        "samples": [
+          {
+            "pred": "D",
+            "correct": false,
+            "output": "D.129\nmodifi"
+          }
+        ],
+        "subject": "computer_network",
+        "expected": "C"
+      },
+      {
+        "samples": [
+          {
+            "pred": "B",
+            "correct": true,
+            "output": "B\nmodifying a file or directory"
+          }
+        ],
+        "subject": "operating_system",
+        "expected": "B"
+      },
+      {
+        "samples": [
+          {
+            "pred": "D",
+            "correct": true,
+            "output": "D\nmod/mod.rs\nmod.rs"
+          }
+        ],
+        "subject": "operating_system",
+        "expected": "D"
+      },
+      {
+        "samples": [
+          {
+            "pred": "D",
+            "correct": false,
+            "output": "D\nmod/mod.c\nmodmod"
+          }
+        ],
+        "subject": "operating_system",
+        "expected": "B"
+      },
+      {
+        "samples": [
+          {
+            "pred": "C",
+            "correct": false,
+            "output": "C\nmod/mod/mod/mod mod mod"
+          }
+        ],
+        "subject": "operating_system",
+        "expected": "D"
+      },
+      {
+        "samples": [
+          {
+            "pred": "D",
+            "correct": false,
+            "output": "D\nmod/mod\nmodmod mod"
+          }
+        ],
+        "subject": "operating_system",
+        "expected": "A"
+      },
+      {
+        "samples": [
+          {
+            "pred": "D",
+            "correct": true,
+            "output": "D\nmod/mod\nmodmod mod"
+          }
+        ],
+        "subject": "operating_system",
+        "expected": "D"
+      },
+      {
+        "samples": [
+          {
+            "pred": "D",
+            "correct": true,
+            "output": "D\nmodifying the priority of a"
+          }
+        ],
+        "subject": "operating_system",
+        "expected": "D"
+      },
+      {
+        "samples": [
+          {
+            "pred": "D",
+            "correct": false,
+            "output": "D\nmodifying a password in Unix"
+          }
+        ],
+        "subject": "operating_system",
+        "expected": "A"
+      },
+      {
+        "samples": [
+          {
+            "pred": "C",
+            "correct": false,
+            "output": "C\nmod/mod.rs\nmod.rs"
+          }
+        ],
+        "subject": "operating_system",
+        "expected": "B"
+      },
+      {
+        "samples": [
+          {
+            "pred": "D",
+            "correct": true,
+            "output": "D\nmodular model\nmodularity"
+          }
+        ],
+        "subject": "operating_system",
+        "expected": "D"
+      },
+      {
+        "samples": [
+          {
+            "pred": "D",
+            "correct": false,
+            "output": "D\nmod.sh\nmod.rs\n"
+          }
+        ],
+        "subject": "operating_system",
+        "expected": "A"
+      },
+      {
+        "samples": [
+          {
+            "pred": "D",
+            "correct": false,
+            "output": "D\nmod\nmod mod mod mod"
+          }
+        ],
+        "subject": "operating_system",
+        "expected": "B"
+      },
+      {
+        "samples": [
+          {
+            "pred": "D",
+            "correct": false,
+            "output": "D\nmodifying\nmodify\n"
+          }
+        ],
+        "subject": "operating_system",
+        "expected": "C"
+      },
+      {
+        "samples": [
+          {
+            "pred": "D",
+            "correct": true,
+            "output": "D\nmod/mod.rs\nmod.rs"
+          }
+        ],
+        "subject": "operating_system",
+        "expected": "D"
+      },
+      {
+        "samples": [
+          {
+            "pred": "D",
+            "correct": true,
+            "output": "D\nmodifying a file's content"
+          }
+        ],
+        "subject": "operating_system",
+        "expected": "D"
+      },
+      {
+        "samples": [
+          {
+            "pred": "D",
+            "correct": false,
+            "output": "D\nmod/mod/mod/mod mod mod"
+          }
+        ],
+        "subject": "operating_system",
+        "expected": "B"
+      },
+      {
+        "samples": [
+          {
+            "pred": "D",
+            "correct": false,
+            "output": "D\nmod/mod\nmod/dmod"
+          }
+        ],
+        "subject": "operating_system",
+        "expected": "B"
+      },
+      {
+        "samples": [
+          {
+            "pred": "D",
+            "correct": false,
+            "output": "D\nmod/mod\nmod mod mod"
+          }
+        ],
+        "subject": "operating_system",
+        "expected": "C"
+      },
+      {
+        "samples": [
+          {
+            "pred": "D",
+            "correct": true,
+            "output": "D\nmod/mod.rs\nmod.rs"
+          }
+        ],
+        "subject": "operating_system",
+        "expected": "D"
+      },
+      {
+        "samples": [
+          {
+            "pred": "D",
+            "correct": false,
+            "output": "D\nmodulus operator\nmodulo"
+          }
+        ],
+        "subject": "discrete_mathematics",
+        "expected": "B"
+      },
+      {
+        "samples": [
+          {
+            "pred": "D",
+            "correct": false,
+            "output": "D. p->q\n// main"
+          }
+        ],
+        "subject": "discrete_mathematics",
+        "expected": "A"
+      },
+      {
+        "samples": [
+          {
+            "pred": "D",
+            "correct": true,
+            "output": "D\nmodular_number mod mod mod"
+          }
+        ],
+        "subject": "discrete_mathematics",
+        "expected": "D"
+      },
+      {
+        "samples": [
+          {
+            "pred": "D",
+            "correct": false,
+            "output": "D\nmodular_number mod mod mod"
+          }
+        ],
+        "subject": "discrete_mathematics",
+        "expected": "C"
+      }
+    ]
+  }
+}

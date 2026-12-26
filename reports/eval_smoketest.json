@@ -1,0 +1,129 @@
+{
+  "meta": {
+    "timestamp": "2026-12-21T15:27:22.932611+00:00",
+    "cli": "/workspace/target/release/llm-weightgen",
+    "model": "data/smollm2-135m-q8.gguf",
+    "model_name": "smollm2-135m-q8",
+    "k": 1,
+    "seed": 42,
+    "max_new_rust": 256,
+    "max_new_mcq": 8,
+    "rustc_available": true,
+    "compile_enabled": true,
+    "workers": 3,
+    "datasets": [
+      "/workspace/data/eval/rust_humaneval.jsonl",
+      "/workspace/data/eval/ceval_subset_val.jsonl"
+    ],
+    "limit": 3
+  },
+  "results": {
+    "rust_humaneval": {
+      "n": 3,
+      "k": 1,
+      "metric": "pass@1",
+      "primary_metric": "compile",
+      "pass@1": 0.0,
+      "pass@k": 0.0,
+      "heuristic_diag": 0.0,
+      "compile_pass_tasks": 0,
+      "tasks": [
+        {
+          "task_id": "Rust/0",
+          "subject": null,
+          "samples": [
+            {
+              "seed": 42,
+              "error": "timeout",
+              "compile": false,
+              "heuristic": false,
+              "method": "error",
+              "output": ""
+            }
+          ]
+        },
+        {
+          "task_id": "Rust/1",
+          "subject": null,
+          "samples": [
+            {
+              "seed": 42,
+              "error": "timeout",
+              "compile": false,
+              "heuristic": false,
+              "method": "error",
+              "output": ""
+            }
+          ]
+        },
+        {
+          "task_id": "Rust/2",
+          "subject": null,
+          "samples": [
+            {
+              "seed": 42,
+              "error": "timeout",
+              "compile": false,
+              "heuristic": false,
+              "method": "error",
+              "output": ""
+            }
+          ]
+        }
+      ],
+      "elapsed_sec": 180.1
+    },
+    "ceval_subset_val": {
+      "n": 3,
+      "accuracy": 0.0,
+      "majority_vote_accuracy": 0.0,
+      "by_subject": {
+        "college_programming": {
+          "n": 3,
+          "correct": 0,
+          "accuracy": 0.0
+        }
+      },
+      "tasks": [
+        {
+          "id": "ceval-college_programming-0",
+          "subject": "college_programming",
+          "samples": [
+            {
+              "seed": 42,
+              "error": "timeout",
+              "pred": "",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "id": "ceval-college_programming-1",
+          "subject": "college_programming",
+          "samples": [
+            {
+              "seed": 42,
+              "pred": "",
+              "correct": false,
+              "output": "\n\n\n\n\n\n\n\n\n"
+            }
+          ]
+        },
+        {
+          "id": "ceval-college_programming-2",
+          "subject": "college_programming",
+          "samples": [
+            {
+              "seed": 42,
+              "error": "timeout",
+              "pred": "",
+              "correct": false
+            }
+          ]
+        }
+      ],
+      "elapsed_sec": 180.1
+    }
+  },
+  "summary": "================================================================\n评测结果摘要（全部来自真实模型推理）\n================================================================\n模型: data/smollm2-135m-q8.gguf\n编译评测: 开启 (rustc)\n\n[rust_humaneval] n=3  用时=180.1s\n  pass@1 = 0.0000   pass@1 = 0.0000\n  编译通过任务数 = 0  启发式诊断 = 0.0000\n\n[ceval_subset_val] n=3  用时=180.1s\n  accuracy = 0.0000  多数投票 accuracy = 0.0000\n    college_programming: 0/3 = 0.0000"
+}

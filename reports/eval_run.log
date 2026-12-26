@@ -1,0 +1,19 @@
+[eval] 数据集 rust_humaneval: 10 条
+[eval] rust_humaneval 完成，用时 984.4s
+[eval] 数据集 ceval_subset_val: 10 条
+[eval] ceval_subset_val 完成，用时 782.1s
+
+[done] 结构化结果已写入: /workspace/reports/eval_smollm2-135m-q8.json
+================================================================
+评测结果摘要（全部来自真实模型推理）
+================================================================
+模型: data/smollm2-135m-q8.gguf
+编译评测: 开启 (rustc)
+
+[rust_humaneval] n=10  用时=984.4s
+  pass@1 = 0.0000   pass@1 = 0.0000
+  编译通过任务数 = 0  启发式诊断 = 0.0000
+
+[ceval_subset_val] n=10  用时=782.1s
+  accuracy = 0.0000  多数投票 accuracy = 0.0000
+    college_programming: 0/10 = 0.0000

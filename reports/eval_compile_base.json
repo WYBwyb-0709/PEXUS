@@ -1,0 +1,20 @@
+{
+  "model": "data/qwen/qwen2.5-coder-0.5b-q8.gguf",
+  "dataset": "data/sft/verified_bridge/val.jsonl",
+  "n": 107,
+  "passed": 22,
+  "compile_pass_rate": 0.2056,
+  "reasons": {
+    "ok": 22,
+    "error[E0308]: mismatched types": 8,
+    "error: expected item after doc comment": 5,
+    "error: unknown start of token: `": 4,
+    "error[E0599]: no associated function or constant named `new` found for struct `UserDatabase` in the current scope": 2,
+    "error[E0425]: cannot find type `i3` in this scope": 2,
+    "error: unknown start of token: \\u{2082}": 2,
+    "error[E0425]: cannot find value `charCount` in this scope": 2,
+    "error: format argument must be a string literal": 2,
+    "error: expected one of `!` or `[`, found `输出`": 2
+  },
+  "elapsed_s": 619.8
+}

@@ -1,0 +1,42 @@
+[workspace]
+resolver = "2"
+members = ["crates/llm-core", "crates/llm-cli", "crates/llm-weightgen", "crates/pexus-socius"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.99"
+license = "MIT"
+
+[workspace.dependencies]
+anyhow = "1.0"
+thiserror = "2.0"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+rand = "0.9"
+rand_chacha = "0.9"
+ndarray = "0.17"
+half = "2.7"
+tokenizers = "0.23"
+safetensors = "0.8"
+memmap2 = "0.9"
+rayon = "1.12"
+candle-core = "0.11"
+candle-nn = "0.11"
+gguf = "0.1.2"
+clap = { version = "4.6", features = ["derive"] }
+
+# 推理产物：全量优化 + 瘦 LTO + 单 codegen 单元，兼顾编译时间与运行性能
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+strip = "debuginfo"
+
+# 调试/剖析：保留完整符号，方便 perf / flamegraph 定位算子热点
+[profile.profiling]
+inherits = "release"
+debug = 1
+strip = false

@@ -1,0 +1,5 @@
+[toolchain]
+# 锁定 stable（当前已装 1.99.1），保证任何人 clone 后编译行为一致
+channel = "stable"
+profile = "default"
+components = ["rustfmt", "clippy"]

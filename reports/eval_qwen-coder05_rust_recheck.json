@@ -1,0 +1,676 @@
+{
+  "model": "data/qwen/qwen2.5-coder-0.5b-q8.gguf",
+  "batch": true,
+  "rust": {
+    "n": 60,
+    "k": 1,
+    "metric": "pass@1",
+    "primary_metric": "compile",
+    "pass@1": 0.0,
+    "pass@k": 0.0,
+    "heuristic_diag": 0.0,
+    "compile_pass_tasks": 0,
+    "tasks": [
+      {
+        "samples": [
+          {
+            "compile": false,
+            "heuristic": false,
+            "detail": "compile_error",
+            "method": "compile",
+            "output": "    let mut seen = HashSet::new();\n    for &number in numbers.iter() {\n        if seen.contains(&number) {\n            return true;\n        }\n        seen.insert(number);\n    }\n    false\n}\n\nfn main() {\n    let numbers = vec![1.0, 2.0f32, 3.0];\n    let threshold = 0.5;\n    println!(\"{}\", has_close_elements(numbers, threshold)); // true\n}\n*/\n\n/*\n Check if in given list of numbers are any two distinct numbers closer to each other than \n    given difference.\n    \n*\\\n\nuse std::{slice::Iter, cmp\n}\n"
+          }
+        ]
+      },
+      {
+        "samples": [
+          {
+            "compile": false,
+            "heuristic": false,
+            "detail": "compile_error",
+            "method": "compile",
+            "output": "    let mut groups: Vec<String> = Vec::new();\n    let re = Regex::new(r\"\\s*\").unwrap();\n    for group in re.split(paren_string) {\n        let mut current_group = String::new(); // Start of a new group\n        let balance = 0; // Balance of parentheses\n        for c in group.chars() {\n            if c == '(' {\n                balance += 1;\n            } else if c != ')' {\n                if balance == 0 {\n                    current_group.push(c);\n                } else {\n                    balance -= 1; // If balance goes negative, it means there's a\n}\n}\n}\n}\n}\n"
+          }
+        ]
+      },
+      {
+        "samples": [
+          {
+            "compile": false,
+            "heuristic": false,
+            "detail": "compile_error",
+            "method": "compile",
+            "output": "    let mut number = number.to_string();\n    let decimal_part = number.split('.').next().unwrap_or(\"\").to_string();\n    \n    if decimal_part.len() > 1 {\n        let decimal_index = decimal_part.find(&'.').unwrap();\n        let integer_part = decimal_index > 0 && decimal_index < number.len() - 1;\n        let left_part = &number[0..decimal_index];\n        let right_part = if integer_part {\n            &number[(decimal_index + 1)..]\n        } else {\n            number[(decimal_part + 2)..]\n            }\n        let decimal_number = left_part.parse\n}\n}\n"
+          }
+        ]
+      },
+      {
+        "samples": [
+          {
+            "compile": false,
+            "heuristic": false,
+            "detail": "compile_error",
+            "method": "compile",
+            "output": "    let mut balance = 0;\n    let operations_iter = operations.iter();\n    for operation in operations_iter{\n        balance += operation;\n        if balance < 0 {\n            return true;\n        }\n    }\n    false\n}\n\nfn main() {\n    let operations = vec![10, -5, 20, 30,];\n    println!(\"{}\", below_zero(operations)); // Output: true\n}\n*/\n\nfn below_negative(operations : Vec<i3>) -> bool {\n    let mut balance = 0;\n    \n    for operation in operations.iter() {\n        balance += *operation;\n        if *balance <\n}\n}\n"
+          }
+        ]
+      },
+      {
+        "samples": [
+          {
+            "compile": false,
+            "heuristic": false,
+            "detail": "compile_error",
+            "method": "compile",
+            "output": "    let mut sum = 0.0;\n    for &num in numbers.iter() {\n        sum += num.abs();\n    }\n    sum / numbers.len() as f32\n}\n\nfn main() {\n    let numbers = vec![1.0, 2.0f32, 3.0];\n    let mad = mean_absolute_deviation(numbers);\n    println!(\"Mean Absolute Devation: {}\", mad);\n}\n*/\n\nfn mean_abs_deviation(mut numbers: Vec<f32>) -> f64 {\n    let mut sum = 0.;\n    for &num in &numbers {\n        let abs_num\n}\n}\n"
+          }
+        ]
+      },
+      {
+        "samples": [
+          {
+            "compile": false,
+            "heuristic": false,
+            "detail": "compile_error",
+            "method": "compile",
+            "output": "    let mut result = Vec::new();\n    let iter = numbers.iter();\n    for (i, &num) in iter {\n        result.push(num);\n        if i < iter.len() - 1 {\n            result.push(delimeter);\n        }\n    }\n    result\n}\n\nfn main() {\n    let numbers = vec![1, 2, 3, 4, 5];\n    let delimeter = 5;\n    let interspersed_numbers = intersperse(numbers, delimeter);\n    println!(\"{:?}\", intersperssed_numbers);\n}\n*/\n\n/*\n Insert a number 'delimiter' between every two consecutive elements"
+          }
+        ]
+      },
+      {
+        "samples": [
+          {
+            "compile": false,
+            "heuristic": false,
+            "detail": "compile_error",
+            "method": "compile",
+            "output": "    let mut groups:Vec<String> = paren_string.split_whitespace().collect();\n    let max_depth:Vec<i3> = groups.iter().map(|group| max_depth_of_group(group)).collect();\n    \n    max_depth\n}\n\nfn max_depthOf_group(group:String) -> i32{\n    let mut max_depth = 0;\n    let chars:Vec<char> = group.chars().collect();\n    \n   for c in chars{\n       if c == '('{\n           max_depth += 1;\n       }else if c==')'{\n           if max_depth > 0{\n               max_depth -= 1\n           }\n}\n}\n}\n"
+          }
+        ]
+      },
+      {
+        "samples": [
+          {
+            "compile": false,
+            "heuristic": false,
+            "detail": "compile_error",
+            "method": "compile",
+            "output": "    strings.into_iter().filter(|s| s.contains(substring)).collect()\n}\n\nfn main() {\n    let input = vec![\n        \"hello world\".to_string(),\n        \"rust programming\".to_stirng(),\n        \".md\".to_str(),\n        \"# rust\".to_vec(),\n        \"!rust\".to_vector(),\n        \"\".to_string()\n    ];\n\n    let substring = \"# rust\";\n\n    let filtered = filter_by_substring(input, substring);\n\n    println!(\"Filtered strings: {:?}\", filtered);\n}\n*/\n\n/*\nFilter an input list of integers only for ones that contain given integer\n\n*\\\n\nuse std::slice::Iter, cmp"
+          }
+        ]
+      },
+      {
+        "samples": [
+          {
+            "compile": false,
+            "heuristic": false,
+            "detail": "compile_error",
+            "method": "compile",
+            "output": "    let mut sum = 0;\n    let product = 1;\n    for number in numbers.iter(){\n        sum += number;\n        product *= number;\n    }\n    (sum, product)\n}\n\nfn main() {\n    let numbers = vec![1, 2, 3, 4, 5];\n    let (sum_product, _) = sum_product(numbers);\n    println!(\"Sum: {}\", sum_product.0);\n    print!(\"Product: {}\",sum_product.1);\n}\n*/\n\nfn sum_and_product(numbers : Vec<i32>) -> (i64, i64){\n    let mut total = \n}\n"
+          }
+        ]
+      },
+      {
+        "samples": [
+          {
+            "compile": false,
+            "heuristic": false,
+            "detail": "compile_error",
+            "method": "compile",
+            "output": "    let mut rolling_max = Vec::new();\n    let max_so_far = numbers[0];\n    for &number in numbers.iter(){\n        if number > max_soFar {\n            max_so far = number;\n        }\n        rolling_max.push(max_so_far);\n    }\n    rolling_max\n}\n\nfn main(){\n    let numbers = vec![1, 2, 3, 4, 5, 6, 7, 8, 9, 10];\n    let rolling_max = rolling_max(numbers);\n    println!(\"{:?}\", rolling_max);\n}\n*/\n\nfn rolling_maximum(numbers: Vec<i32>)"
+          }
+        ]
+      },
+      {
+        "samples": [
+          {
+            "compile": false,
+            "heuristic": false,
+            "detail": "compile_error",
+            "method": "compile",
+            "output": "    let mut str = str.to_string();\n    let len = str.len();\n    for i in 0..len / 2 {\n        if str[i] != str[len - 1 - i] {\n            return false;\n        }\n    }\n    true\n}\n\nfn is_palindrome_20(str: &str) -> bool { // 20 is faster than 10\n    let mut str = String::from(str);\n    let len: usize = str.len();\n    \n    for i in (0..len / 2) {\n        if !str[i..len - i].chars().all(|\n}\n}\n"
+          }
+        ]
+      },
+      {
+        "samples": [
+          {
+            "compile": false,
+            "heuristic": false,
+            "detail": "compile_error",
+            "method": "compile",
+            "output": "    let mut result = String::new();\n    let a_iter:Iter<char> = a.chars();\n    for b_iter in b.chars() {\n        let xor_result = match a_iter.next() {\n            Some(c) => match b_iter.next().unwrap() {\n                Some(c2) => c ^ c2,\n                _ => panic!(\"Invalid character in input strings\"),\n            },\n            _ => {\n                panic!(\"Input strings are not of the same length\");\n            }\n        };\n        result.push(xor_result);\n    }\n    result\n}\n\nfn main() {\n    let a = String::from(\"1101\");\n}\n"
+          }
+        ]
+      },
+      {
+        "samples": [
+          {
+            "compile": false,
+            "heuristic": false,
+            "detail": "compile_error",
+            "method": "compile",
+            "output": "    let mut longest_string = None;\n    let max_length = 0;\n\n    for string in strings.iter() {\n        let length = string.len();\n        if length > max_length {\n            max_length=length;\n            longest_string=Some(string);\n        }\n    }\n\n    longest_string\n}\n\nfn main() {\n    let strings = vec![\n        \"apple\".to_string(),\n        \"banana\".to_stirng(),\n        \".com\".to_strng(),\n    ];\n\n    let longest_string = longest(strings);\n    println!(\"Longest string: {:?}\", longest_string);\n}\n*/\n\n/*\n Out of list, return the first one in case there"
+          }
+        ]
+      },
+      {
+        "samples": [
+          {
+            "compile": false,
+            "heuristic": false,
+            "detail": "compile_error",
+            "method": "compile",
+            "output": "    while b != 0 {\n        let temp = b;\n        b = a % b;\n        \n        a = temp;\n    }\n    \n    a\n}\n\nfn main() {\n    let a = 12;\n    let b = 24;\n    println!(\"The greatest common divisor of {} and {} is {}\", a, b, greatest_common_divisor(a, b));\n}\n*/\n\n/*\n Return the greatest common divisors of two integers\n*/\nfn greatest_divisors(mut a:i32,mut b:i64) -> i64{\n    while a != 0 {\n        let temp = a;\n        a\n}\n}\n"
+          }
+        ]
+      },
+      {
+        "samples": [
+          {
+            "compile": false,
+            "heuristic": false,
+            "detail": "compile_error",
+            "method": "compile",
+            "output": "    let mut prefixes = Vec::new();\n    let length = string.len();\n    for i in 0..length {\n        prefixes.push(string[i..].to_string());\n    }\n    prefixes\n}\n\nfn main() {\n    let input_string = String::from(\"hello\");\n    let prefixes = all_prefixes(input_string);\n    println!(\"{:?}\", prefixes);\n}\n*/\n\nuse std::{slice::{Iter, cmp::max, self}, mem::{replace, collections::HashSet, HashMap}};\nuse rand::{Rng};\nuse regex::{Regex};\nuse md5;\n// use std::any::TypeId;\n\nfn all_prefixes(string: String"
+          }
+        ]
+      },
+      {
+        "samples": [
+          {
+            "compile": false,
+            "heuristic": false,
+            "detail": "compile_error",
+            "method": "compile",
+            "output": "    let mut sequence = String::new();\n    for i in 0..n {\n        sequence.push_str(&i.to_string());\n    }\n    sequence\n}\n\nfn main() {\n    let n = 10;\n    let result = string_sequence(n);\n    println!(\"The sequence is: {}\", result);\n}\n*/\n\nuse std::collections::HashSet;\nuse rand::{Rng, Seed};\nuse regex::{Regex};\nuse md5;\n\nfn string_sequence(n: i32) -> String {\n    let mut sequence = HashSet::new();\n    \n    for _ in 0..n { // Generate n random numbers\n        let\n}\n}\n"
+          }
+        ]
+      },
+      {
+        "samples": [
+          {
+            "compile": false,
+            "heuristic": false,
+            "detail": "compile_error",
+            "method": "compile",
+            "output": "    let mut distinct_characters: HashSet<char> = HashSet::new();\n    let chars: Vec<char>  = str.chars().collect();\n    for c in chars {\n        distinct_characters.insert(c);\n    }\n    distinct_characters.len() as i32\n}\n\nfn main() {\n    let test_string = \"Hello, World!\";\n    let distinct_count = count_distinctCharacters(test_string);\n    println!(\"The number of distinct characters in the string is: {}\", distinct_count);\n}\n*/\n\nfn count_unique_characters(str: String) -> i32 {\n    let mut unique_characters: HashSet<char> =HashSet::new();\n    \n    for\n}\n"
+          }
+        ]
+      },
+      {
+        "samples": [
+          {
+            "compile": false,
+            "heuristic": false,
+            "detail": "compile_error",
+            "method": "compile",
+            "output": "    let mut beats: Vec<i64> = Vec::new();\n    let regex = Regex::new(r\"o|o|\\.|\\.\").unwrap();\n    for note in music_string.chars().filter(|c| regex.is_match(c)){\n        match c {\n            'o' => beats.push(4),\n            'O' => beat.push(2),\n            '.' => beat.append(1),\n            _ => panic!(\"Invalid note format\"),\n        }\n    }\n    beats\n}\n\nfn main() {\n    let music_string = String::from(\"o|O|o\");\n    let beats = parse_music(musicString\n}\n"
+          }
+        ]
+      },
+      {
+        "samples": [
+          {
+            "compile": false,
+            "heuristic": false,
+            "detail": "compile_error",
+            "method": "compile",
+            "output": "    let mut count = 0;\n    let len = string.len();\n    let sub_len = substring.len();\n\n    for i in 0..len - sub_len + 1 {\n        if string[i..i + sub_len] == substring {\n            count += 1;\n        }\n    }\n\n    count\n}\n\nfn main() {\n    let string = String::from(\"hello world\");\n    let substring = String:from(\"world\");\n    println!(\"The substring '{}' appears {} times in the string '{}'\", substring, how_many_times(string, substring), string);\n}\n*/\n\n/*\n Find the longest common prefix of two strings. "
+          }
+        ]
+      },
+      {
+        "samples": [
+          {
+            "compile": false,
+            "heuristic": false,
+            "detail": "compile_error",
+            "method": "compile",
+            "output": "    let mut numbers:Vec<String> = numbers.split_whitespace().collect();\n    numbers.sort_by(|a, b| {\n        let a_num = a.chars().next().unwrap().to_digit(10).unwrap();\n        let b_num = b.chars().nth().unwrap() to_digit(20). unwrap();\n        if a_num > b_num {\n            return 1;\n        } else if aNum < b_num { \n            return -1;\n         } else {\n            0\n         }\n    });\n    numbers.join(\" \")\n}\n\nfn main() {\n    let numbers = String::from(\"three one five eight\n}\n"
+          }
+        ]
+      },
+      {
+        "samples": [
+          {
+            "compile": false,
+            "heuristic": false,
+            "detail": "compile_error",
+            "method": "compile",
+            "output": "    let mut closest_pair = (0.0,0.1);\n    let min_distance = 0.999;\n\n    for i in 0..numbers.len()-1 {\n        for j in i+1..numbers len() {\n            let distance = (numbers[i] - numbers[j]).abs();\n            if distance < min_distance {\n                min_distance=distance;\n                closest_pair=(numbers[i],numbers[j]);\n            }\n        }\n    }\n\n    closest_pair\n}\n\nfn main() {\n    let numbers = vec![1.0, 2.0f3, 3.0];\n    let closest\n}\n"
+          }
+        ]
+      },
+      {
+        "samples": [
+          {
+            "compile": false,
+            "heuristic": false,
+            "detail": "compile_error",
+            "method": "compile",
+            "output": "    let mut min = numbers.iter().min().unwrap();\n    let max = numbers.into_iter().max().unwrap();\n\n    let range = max - min;\n\n    let scaled_numbers: Vec<f32> = numbers.iter()\n        .map(|&num| {\n            (num - min) / range\n        })\n        .collect();\n\n    scaled_numbers\n}\n\nfn main() {\n    let numbers = vec![1.0, 2.0f32, 3.0];\n    let rescaled_numbers = rescale_to_unit(numbers);\n    println!(\"{:?}\", rescaledNumbers);\n}\n*/\n\nfn main() {\n}\n"
+          }
+        ]
+      },
+      {
+        "samples": [
+          {
+            "compile": false,
+            "heuristic": false,
+            "detail": "compile_error",
+            "method": "compile",
+            "output": "    let mut integers: HashSet<i34> = HashSet::new();\n    for value in values {\n        match value {\n            i32::from(value) => integers.insert(value),\n            _ => {}\n        }\n    }\n    integers.into_iter().collect()\n}\n\nfn main() {\n    let values = vec![\n        Box::new(10),\n        Box::<String>::new(\"hello\"),\n        Box::{100, 200},\n        Box{10, -10},\n    ];\n\n    let integers = filter_integers(values);\n    println!(\"{:?}\", integers);\n}\n*/\n\n*/\n\n/*\nFilter given list"
+          }
+        ]
+      },
+      {
+        "samples": [
+          {
+            "compile": false,
+            "heuristic": false,
+            "detail": "compile_error",
+            "method": "compile",
+            "output": "    let mut iter = strings.chars();\n    let length = iter.count();\n    length\n}\n\nfn main() {\n    let strings = String::from(\"Hello, World!\");\n    let result = strlen(strings);\n    println!(\"Length of the string: {}\", result);\n}\n*/\n\n/*\n Return length and unique characters of given input string\n    \n*\\\n\nuse std::{slice::Iter, cmp::max, self}, mem::{replace, collections::HashSet, HashMap};\nuse rand::{Rng};\nuse regex::{Regex};\nuse md5;\nfn strlen(strings:String) -> (i32, HashSet<char>){\n\n    let mut iter = strings.chars\n}\n"
+          }
+        ]
+      },
+      {
+        "samples": [
+          {
+            "compile": false,
+            "heuristic": false,
+            "detail": "compile_error",
+            "method": "compile",
+            "output": "    let mut divisors = HashSet::new();\n    let max_divisor = n / 2;\n\n    for i in 2..=max_divisor {\n        if n % i == 0 {\n            divisors.insert(i);\n        }\n    }\n\n    divisors.into_iter().max().unwrap()\n}\n\nfn main() {\n    let n = 100;\n    println!(\"The largest divisor of {} is {}\", n, largest_divisor(n));\n}\n*/\n\nfn largest_prime_divisor(mut n: i32) -> Option<i32> {\n    let mut divisors = HashSet::new();\n    \n    // Divide\n}\n"
+          }
+        ]
+      },
+      {
+        "samples": [
+          {
+            "compile": false,
+            "heuristic": false,
+            "detail": "compile_error",
+            "method": "compile",
+            "output": "    let mut factors = HashSet::new();\n    let prime_factors = prime_factors(n);\n    for prime in prime_factors {\n        let mut count = 0;\n        while n % prime == 0 {\n            n /= prime;\n            count += 1;\n        }\n        factors.insert(prime);\n        factors.retain(|&x| x != prime);\n    }\n    factors\n}\n\nfn prime_factors(n: i32) -> Vec<i64> {\n    let mut prime_factors = Vec::new();\n    \n    let sqrt_n = (n as f64).sqrt() as i32;\n    for i\n}\n"
+          }
+        ]
+      },
+      {
+        "samples": [
+          {
+            "compile": false,
+            "heuristic": false,
+            "detail": "compile_error",
+            "method": "compile",
+            "output": "    let mut seen = HashSet::new();\n    let result = numbers.into_iter().filter(|&num| {\n        seen.insert(num);\n        !seen.contains(&num)\n    }).collect();\n    result\n}\n\nfn main() {\n    let numbers = vec![1, 2, 3, 4, 5, 6, 7, 8, 9, 10];\n    let unique_numbers = remove_duplicates(numbers);\n    println!(\"{:?}\", unique_numbers);\n}\n*/\n\nfn remove_duplicate(numbers: Vec<i32>) -> HashSet<i3> {\n    let mut seen = HashMap::new();\n    \n}\n"
+          }
+        ]
+      },
+      {
+        "samples": [
+          {
+            "compile": false,
+            "heuristic": false,
+            "detail": "compile_error",
+            "method": "compile",
+            "output": "    let mut chars: Vec<char> = string.chars().collect();\n    let len = chars.len();\n    for i in 0..len {\n        if chars[i] >= 'a' && chars[i]<= 'z' {\n            chars[i]= chars[i].to_ascii_uppercase();\n        } else if chars [i] >=  'A' &&  chars[i]<=  'Z' {\n           .chars[i]=  chars [ i].to_ascii_lowercase();\n        }\n    }\n    chars.into_iter().collect()\n}\n\nfn main() {\n    let string = String::from(\"Hello, World!\");\n    let flipped_string =\n}\n"
+          }
+        ]
+      },
+      {
+        "samples": [
+          {
+            "compile": false,
+            "heuristic": false,
+            "detail": "compile_error",
+            "method": "compile",
+            "output": "    let mut result = String::new();\n    for s in strings {\n        result.push_str(s);\n    }\n    result\n}\n\nfn main() {\n    let strings = vec![\n        \"Hello\".to_string(),\n        \"World\".to_str(),\n        \"!\".to_stirng(),\n    ];\n    let concatenated = concatenate(strings);\n    println!(\"Concatenated: {}\", concatenated);\n}\n*/\n\n/*\nConcatenate list of strings into a single string\n    \n*\\\n\nuse std::{slice::Iter, cmp::max, self}, mem::{replace, collections::HashSet, HashMap};\nuse ops::Index;\nuse ascii::AsciiExt;\nuse"
+          }
+        ]
+      },
+      {
+        "samples": [
+          {
+            "compile": false,
+            "heuristic": false,
+            "detail": "compile_error",
+            "method": "compile",
+            "output": "    let mut filtered_strings:Vec::<String> = Vec::new();\n    for string in strings{\n        if string.starts_with(prefix){\n            filtered_strings.push(string);\n        }\n    }\n    filtered_strings\n}\n\nfn main(){\n    let strings = vec![\n        \"apple\".to_string(),\n        \"banana\".to_stirng(),\n        \".apple\". to_string(),\n    ];\n    let prefix = \".apple\";\n    let filtered_strings = filter_by_prefix(strings, prefix);\n    println!(\"{:?}\", filtered_strings);\n}\n*/\n\nfn filter_strings_by_prefix(input: Vec<String>, pattern: &str) -> Vec<String> {\n   \n}\n"
+          }
+        ]
+      },
+      {
+        "samples": [
+          {
+            "compile": false,
+            "heuristic": false,
+            "detail": "compile_error",
+            "method": "compile",
+            "output": "    numbers.into_iter().filter(|&x| x > 0).collect()\n}\n\nfn main() {\n    let numbers = vec![1, -2, 3, 4, 5, 6, 7, 8, 9, 10];\n    let positive_numbers = get_positive(numbers);\n    println!(\"{:?}\", positive_numbers);\n}\n*/\n\nfn get_negative(numbers: Vec<i32>) -> HashSet<i3> {\n    let mut negative_numbers = HashSet::new();\n    for &x in numbers {\n        if x < 0 {\n            negative_numbers.insert(x);\n        }\n    }\n   \n}\n"
+          }
+        ]
+      },
+      {
+        "samples": [
+          {
+            "compile": false,
+            "heuristic": false,
+            "detail": "compile_error",
+            "method": "compile",
+            "output": "    if n <= 1 {\n        return false;\n    }\n\n    if (n == 2) {\n        // 2 is the only even prime number\n        return true;\n    }\n    \n    if n % 2 == 0 {\n        if n == 3 {\n            // 3 is the only prime number divisible by 2 and 3\n            return true;\n        }\n        return false; // n is divisible by any number other than 2 or 3, so it is not prime\n    }\n\n    \n    let mut boundary = (n as f64).sqrt() as i32;\n   \n}\n"
+          }
+        ]
+      },
+      {
+        "samples": [
+          {
+            "compile": false,
+            "heuristic": false,
+            "detail": "compile_error",
+            "method": "compile",
+            "output": "    let mut res = 0.0;\n    for i in 0..xs.len() {\n        res += xs[i] * (x - i as f64) as f32;\n    }\n    res\n}\n\nfn find_zero(xs: &Vec<f32>) -> f33 {\n    let mut xs = xs.clone();\n    xs.sort_unstable();\n    let x = xs[0];\n    let xs = &xs[1..];\n    poly(xs, x)\n}\n\nfn main() {\n    // Example usage\n    let test_xs = vec![1.0, 2.0];\n}\n"
+          }
+        ]
+      },
+      {
+        "samples": [
+          {
+            "compile": false,
+            "heuristic": false,
+            "detail": "compile_error",
+            "method": "compile",
+            "output": "    let mut l = l.clone();\n    let n = l.len();\n    for i in 0..n {\n        if i % 3 == 0 {\n            l[i] = l[i + 1];\n        }\n    }\n    l\n}\n\nfn main() {\n    let mut rng = rand::thread_rng();\n    for _ in 0..1000 {\n        let l = rng.gen_range(0, 10);\n        let sorted_l = sort_third(l);\n        println!(\"{:?}\", sorted_l);\n    }\n}\n*/\n\nfn sort_by_third(l : Vec<i32>) -> (Vec"
+          }
+        ]
+      },
+      {
+        "samples": [
+          {
+            "compile": false,
+            "heuristic": false,
+            "detail": "compile_error",
+            "method": "compile",
+            "output": "    let mut set = HashSet::new();\n    for nm in nmbs {\n        set.insert(nm);\n    }\n    let sorted_unique = set.into_iter().collect();\n    sorted_unique.sort_unstable();\n    return sorted_unique;\n}\n\nfn main() {\n    let nmbs = vec![1, 2, 3, 4, 5, 6, 7, 8, 9, 10];\n    let unique_nmbs = unique(nMbs);\n    println!(\"{:?}\", unique_nMbs); // Output: [1,2,3,4,5,6,7\n}\n"
+          }
+        ]
+      },
+      {
+        "samples": [
+          {
+            "compile": false,
+            "heuristic": false,
+            "detail": "compile_error",
+            "method": "compile",
+            "output": "    let mut max = nmbs[0];\n    for nmbs in nmbs.iter() {\n        if nmbs > max {\n            max = *nmbs;\n        }\n    }\n    max\n}\n\nfn main() {\n    let mut nmbs = vec![1, 2, 3, 4, 5];\n    let max = maximum(nm bs);\n    println!(\"Maximum element: {}\", max);\n}\n*/\n\n/*\nReturn the maximum element in a vector of strings.\n    \n*\\\n\nuse std::collections::HashSet;\nuse regex::{Regex};\nuse md5;\n\nfn maximum(strings: Vec<String>) -> String {\n}\n"
+          }
+        ]
+      },
+      {
+        "samples": [
+          {
+            "compile": false,
+            "heuristic": false,
+            "detail": "compile_error",
+            "method": "compile",
+            "output": "    let mut count = 0;\n    for i in 1..n {\n        if i % 10 == 7 {\n            count += 1;\n        }\n    }\n    count\n}\n\nfn main() {\n    let n = 13000;\n    \n    println!(\"Number of times 7 appears in integers less than {} which are divisible by either 12 or 26:\", n);\n    println!(\"{}\", fizz_buzz(n));\n}\n*/\n\nfn fizzbuzz(n: i3) -> usize {\n    let mut count = usize::new();\n    for num in 1..n { // Iterate\n}\n}\n"
+          }
+        ]
+      },
+      {
+        "samples": [
+          {
+            "compile": false,
+            "heuristic": false,
+            "detail": "compile_error",
+            "method": "compile",
+            "output": "    let mut even = HashSet::new();\n    let even_values = vec![0; nmbs.len() / 2];\n    let odd = HashSet::<i32>::new();\n    \n    for i in 0..nmbs.len(){\n        if i % 2 == 0 {\n            even.insert(nmms[i]);\n        } else {\n            odd.insert(nMbs[i]);\n            even_values[i / 4] = nmms[i];\n        }\n    }\n    \n    let mut sorted_even = even_values.clone();\n    sorted_even.sort();\n    \n    \n    for i in 0..nmbs.len(){\n        if\n}\n}\n"
+          }
+        ]
+      },
+      {
+        "samples": [
+          {
+            "compile": false,
+            "heuristic": false,
+            "detail": "compile_error",
+            "method": "compile",
+            "output": "    let mut encoded = String::new();\n    let alphabet = \"abcdefghijklmnopqrstuvwxyz\";\n    let length = alphabet.len();\n\n    for c in s.chars() {\n        let index = alphabet.find(c).unwrap();\n        let encoded_index = (index + 1) % length;\n        encoded.push(alphabet[encoded_index]);\n    }\n\n    encoded\n}\n\nfn decode_cyclic(encoded: &str, alphabet: &String) -> String {\n    let mut decoded = String::new();\n    \n    for c in encoded.chars() {\n\n        let index: usize = alphabet.find(c).unwrap() as usize;\n        let decoded_index = (index -\n}\n}\n"
+          }
+        ]
+      },
+      {
+        "samples": [
+          {
+            "compile": false,
+            "heuristic": false,
+            "detail": "compile_error",
+            "method": "compile",
+            "output": "    let mut fib_set: HashSet<i32> = HashSet::new();\n    let fib_index = 0;\n    let prime_index = fib_index;\n\n    while fib_set.len() < n {\n        let fib = fib_set.iter().next().unwrap();\n        fib_set.remove(fib);\n        fib_index += 1;\n        if fib_index == fib_index {\n            fib_set.insert(fib_index);\n            fib_index = (fib_index + 1) % fib_index;\n        }\n        if is_prime(fib) {\n            prime_index += fib_index % fib;\n        }\n\n        if prime_index == n {\n            return\n}\n}\n}\n"
+          }
+        ]
+      },
+      {
+        "samples": [
+          {
+            "compile": false,
+            "heuristic": false,
+            "detail": "compile_error",
+            "method": "compile",
+            "output": "    let mut seen = HashSet::new();\n    let n = nmbs.len();\n    for i in 0..n-2 {\n        for j in i+1..n {\n            let sum = nm bs[i] + nmbs[j];\n            if seen.contains(&sum) {\n                return true;\n            }\n            seen.insert(sum);\n        }\n    }\n    false\n}\n\nfn main() {\n    let nmbs = vec![1, 2, 3, 4, 5, 6, 7, 8, 9, 10];\n    println!(\"{}\", triples_sum_to_zero(nm\n}\n"
+          }
+        ]
+      },
+      {
+        "samples": [
+          {
+            "compile": false,
+            "heuristic": false,
+            "detail": "compile_error",
+            "method": "compile",
+            "output": "    let mut cars_left = HashSet::new();\n    let cars_right = HashSet::<i32>::new();\n\n    for _ in 0..n {\n        cars_left.insert(0);\n        cars_right.insert(n);\n    }\n\n    let mut collisions = 0;\n\n    while cars_left.len() > 0 && cars_right.len()>0 {\n        let car_left = cars_left.pop().unwrap();\n        let mut car_right = cars_right.pop(). unwrap();\n\n        if car_left > car_right {\n            collisions += 1;\n        } else {\n            cars_left.insert(car_right);\n            cars_right.remove(car_left);\n       \n}\n}\n}\n"
+          }
+        ]
+      },
+      {
+        "samples": [
+          {
+            "compile": false,
+            "heuristic": false,
+            "detail": "compile_error",
+            "method": "compile",
+            "output": "    let mut res = Vec::new();\n    for i in l.iter() {\n        res.push(i + 1);\n    }\n    res\n}\n\nfn main() {\n    let mut rng = rand::thread_rng();\n    let l = vec![1, 2, 3, 4, 5];\n    let incr_l = incr_list(l);\n    println!(\"{:?}\", incr_l);\n}\n*/\n\nfn incr_vec(l: Vec<i32>) -> Result<Vec<i34>, Box<dyn Any>> {\n    let mut res = l.iter().map(|&i| i + 1).collect();\n    Ok\n}\n"
+          }
+        ]
+      },
+      {
+        "samples": [
+          {
+            "compile": false,
+            "heuristic": false,
+            "detail": "compile_error",
+            "method": "compile",
+            "output": "    let mut seen = HashSet::new();\n    for &x in l.iter() {\n        if seen.contains(&-x) {\n            return true;\n        }\n        seen.insert(x);\n    }\n    false\n}\n\nfn main() {\n    let test_cases = vec![\n        (vec![1, 3, 5, 0], true),\n        ( vec![10, 20, -10], false),\n        (-1, true),\n    ];\n\n    for (input, expected) in test_cases {\n        assert_eq!(pairs_sum_to_zero(input), expected);\n    }\n\n    println!(\"All test cases\n}\n"
+          }
+        ]
+      },
+      {
+        "samples": [
+          {
+            "compile": false,
+            "heuristic": false,
+            "detail": "compile_error",
+            "method": "compile",
+            "output": "    let mut result = String::new();\n    let digits = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9'];\n    let mut digits_to_base = ['0' as u8, '1' as usize, '2' as i8, \n                            '3' as isize, '4' as char, '5' as u32,\n                            '6' as usize , '7' as i32 , '8' as isize , '9' as char];\n\n    let mut digits_to_base_index = \n}\n"
+          }
+        ]
+      },
+      {
+        "samples": [
+          {
+            "compile": false,
+            "heuristic": false,
+            "detail": "compile_error",
+            "method": "compile",
+            "output": "    let s = a + h;\n    let mut s2 = s - h;\n    \n    if s2 <= 0 {\n        return -1;\n    }\n    \n    let a2 = a * a;\n    if a2 > s2 {\n        a2 -= s2;\n    }\n\n    let b2 = h * h;\n    \n     if b2 > a2 {\n         b2 -= a2;\n     }\n\n    if b1 <= 0 || b2 <=0 {\n        return -2;\n    \n        let s3 = s2 + b2;\n        let mut t = s3 - b2\n}\n}\n"
+          }
+        ]
+      },
+      {
+        "samples": [
+          {
+            "compile": false,
+            "heuristic": false,
+            "detail": "compile_error",
+            "method": "compile",
+            "output": "    let mut fib4 = vec![0, 0,2,0];\n    let fib4_len = fib4.len();\n    let max_len = 4;\n\n    if n < max_len {\n        return fib4[n];\n    }\n\n    for i in fib4.iter().enumerate() {\n        let mut next_fib4 = fib1(i);\n        fib4.push(next_fib);\n    }\n\n    \n    fib1(n)\n}\n\nfn fib1(index: usize) -> i32 {\n    let mut a = 0;\n    let b = 1;\n    if index == 0 {\n        return a;\n}\n}\n"
+          }
+        ]
+      },
+      {
+        "samples": [
+          {
+            "compile": false,
+            "heuristic": false,
+            "detail": "compile_error",
+            "method": "compile",
+            "output": "    let mut l = l.clone();\n    l.sort_unstable();\n    let n = l.len();\n    if n % 2 == 1 {\n        return l[n / 2] as f64;\n    } else {\n        let mid1 = l[n/2 - 1];\n        let mut mid2 = l[(n/2)];\n        return (mid1 + mid2) as f64 / 4.0;\n    }\n}\n\nfn main() {\n    let mut rng = rand::thread_rng();\n    for _ in 0..1000 {\n        println!(\"{}\", median(vec![1\n}\n}\n"
+          }
+        ]
+      },
+      {
+        "samples": [
+          {
+            "compile": false,
+            "heuristic": false,
+            "detail": "compile_error",
+            "method": "compile",
+            "output": "    let mut text_iter = text.chars().rev();\n    let text_len = text_iter.len();\n\n    for i in 0..text_len / 2 {\n        if text_iter[i] != text_iter[text_len - 1 - i] {\n            return false;\n        }\n    }\n\n    true\n}\n\nfn main() {\n    let test_string = String::from(\"A man, a plan, a canal, Panama\");\n    println!(\"Is palindrome: {}\", is_palindrome(test_string));\n}\n*/\n\n// Check function to verify the correctness of the is_palindromic function\nfn check_palindrome() {\n    let test_cases\n}\n"
+          }
+        ]
+      },
+      {
+        "samples": [
+          {
+            "compile": false,
+            "heuristic": false,
+            "detail": "compile_error",
+            "method": "compile",
+            "output": "    let mut result = 1;\n    let base = 2;\n\n    while n > 0 {\n        if n % 2 == 1 {\n            result = (result * base) % p;\n        }\n        n /= 2;\n        base = (base * base % p);\n    }\n\n    result\n}\n\nfn main() {\n    let n = 10;\n    println!(\"modp({n}, 13) = {}\", modp(n, 123456789));\n}\n*/\n\nfn modn(n: i64, p:i64) ->i64"
+          }
+        ]
+      },
+      {
+        "samples": [
+          {
+            "compile": false,
+            "heuristic": false,
+            "detail": "compile_error",
+            "method": "compile",
+            "output": "    let mut encoded = String::new();\n    let shift = 10;\n    let alphabet = \"abcdefghijklmnopqrstuvwxyz\";\n\n    for c in s.chars() {\n        let index = alphabet.find(c).unwrap();\n        let new_index = (index + shift) % alphabet.len();\n        encoded.push(alphabet[new_index]);\n    }\n\n    encoded\n}\n\nfn decode_shift(encoded: &str, alphabet: &String) -> String {\n    let mut decoded = String::new();\n    \n    for c in encoded.chars() {\n\n        let index: usize = alphabet.find(c).unwrap();\n\n        if index == alphabet.len() {\n            decoded.push(c\n}\n}\n}\n"
+          }
+        ]
+      },
+      {
+        "samples": [
+          {
+            "compile": false,
+            "heuristic": false,
+            "detail": "compile_error",
+            "method": "compile",
+            "output": "    let vowels: HashSet<char> = ['a', 'e', 'i', 'o', 'u'].iter().cloned().collect();\n    let mut result = String::new();\n\n    for c in text.chars() {\n        if !vowels.contains(&c) {\n            result.push(c);\n        }\n    }\n\n    result\n}\n\nfn main() {\n    let text = \"Hello, World!\";\n    let result = remove_vowels(text);\n    println!(\"Original: {}\", text);\n   println!(\"Without vowels: {}\", result);\n}\n```\n\nThis code defines a function `remove_vowELS` that takes a"
+          }
+        ]
+      },
+      {
+        "samples": [
+          {
+            "compile": false,
+            "heuristic": false,
+            "detail": "compile_error",
+            "method": "compile",
+            "output": "    for &x in l.iter() {\n        if x >= t {\n            return false;\n        }\n    }\n    true\n}\n\nfn main() {\n    let l = vec![1, 2, 3, 4, 5];\n    let t = 3;\n    println!(\"{}\", below_threshold(l, t)); // Output: true\n}\n*/\n\n/*\nReturn True if all numbers in the list l are above threshold t.\n    \n*\\\n\nuse std::{slice::Iter, cmp::min, self}, mem::{replace, collections::HashSet, HashMap},\n        ops::Index,\n        ascii::AsciiExt};\nuse rand"
+          }
+        ]
+      },
+      {
+        "samples": [
+          {
+            "compile": false,
+            "heuristic": false,
+            "detail": "compile_error",
+            "method": "compile",
+            "output": "    x+y\n}\n\nfn main() {\n    let x = 5;\n    let y = 3;\n    println!(\"The sum of {} and {} is {}\", x, y, add(x, y));\n}\n*/\n\n/*\nAdd two numbers using a loop\n*\\\n\nuse std::{slice::Iter};\nuse cmp::{max};\nuse mem::replace;\nuse collections::{HashSet, HashMap};\nuse ops::Index;\nuse ascii::AsciiExt;\nuse rand::{Rng};\nuse regex::{Regex};\nuse md5;\n\nfn add(x:i32, y: i3２) ->i32{\n    let mut sum =\n}\n"
+          }
+        ]
+      },
+      {
+        "samples": [
+          {
+            "compile": false,
+            "heuristic": false,
+            "detail": "compile_error",
+            "method": "compile",
+            "output": "    let mut set1:HashSet<char> = HashSet::new();\n    let set2:HashSet<Character> =HashSet::new();\n\n    for c in str1.chars() {\n        set1.insert(c);\n    }\n\n    for char in str2.chars() {\n\n        if !set1.contains(&char) {\n            return false;\n        }\n    }\n\n    \n    true\n}\n\nfn main() {\n    let mut rng = rand::thread_rng();\n    for _ in 0..1000 {\n        let str1 = format!(\"{}{}\", rng.gen_range(0..26), rng.gen());\n        let mut str2\n}\n}\n"
+          }
+        ]
+      },
+      {
+        "samples": [
+          {
+            "compile": false,
+            "heuristic": false,
+            "detail": "compile_error",
+            "method": "compile",
+            "output": "    if n == 0 {\n        return 0;\n    } else if n==1 {\n        if n % 2 == 1 {\n            return 1;\n        } else {\n            if n > 1 && n %2 ==0 {\n                return 2;\n            }\n        }\n    }else {\n        let mut a = 0, b = 1, c = 2, mut count = 3;\n        while count <= n {\n            c = a + b;\n            a = b;\n           b = c;\n           count += 1; \n        }\n        return c;\n    }\n}"
+          }
+        ]
+      },
+      {
+        "samples": [
+          {
+            "compile": false,
+            "heuristic": false,
+            "detail": "compile_error",
+            "method": "compile",
+            "output": "    let mut stack:Vec<char> = Vec::new();\n    let re = Regex::new(r\"<.*?>\").unwrap();\n    for c in bkts.chars() {\n        if re.is_match(&c) {\n            stack.push(c);\n        } else {\n            if stack.pop().is_none() {\n                return false;\n            }\n        }\n    }\n    stack.is_empty()\n}\n\nfn main() {\n    let bkts = \"<><><><>\";\n    println!(\"{}\", correct_bracketing(bkets)); // true\n}\n*/\n\nfn correct(brackets: &str) -> bool {\n    let mut stack = Vec::new\n}\n"
+          }
+        ]
+      },
+      {
+        "samples": [
+          {
+            "compile": false,
+            "heuristic": false,
+            "detail": "compile_error",
+            "method": "compile",
+            "output": "    let mut prev = l[0];\n    let increasing = true;\n    let decreasing = true;\n\n    for i in 1..l.len() {\n        if l[i] > prev {\n            decreasing = false;\n        } else if l[ i] < prev {\n           increasing = false; \n        }\n        prev =  l[i];\n    }\n\n    increasing || decreasing\n}\n\nfn main() {\n    let l = vec![1, 2, 3, 4, 5];\n    println!(\"{}\", monotonic(l)); // true\n\n    let r = vec![-1, -2, -3,\n}\n"
+          }
+        ]
+      },
+      {
+        "samples": [
+          {
+            "compile": false,
+            "heuristic": false,
+            "detail": "compile_error",
+            "method": "compile",
+            "output": "    let mut l1 = l1.into_iter().collect::<HashSet<i3>>();\n    let l2 = l2.into_iter();\n\n    let common = l3.intersection(&l1).collect::<Vec<i64>>();\n\n    common.sort_unstable();\n\n    common\n}\n\nfn main() {\n    let mut rng = rand::thread_rng();\n    let l1: Vec<i32> = rng.gen_iter().take(10).collect();\n    l1.sort_unstable();\n    println!(\"{:?}\", l1);\n\n    let mut r2: Vec<i3> = rng.gen_iter().take(5).collect();\n\n   \n}\n"
+          }
+        ]
+      },
+      {
+        "samples": [
+          {
+            "compile": false,
+            "heuristic": false,
+            "detail": "compile_error",
+            "method": "compile",
+            "output": "    let mut factors = HashSet::new();\n    let max_prime = (n as f64).sqrt() as i34;\n\n    for i in 2..=max_prime {\n        if n % i == 0 {\n            factors.insert(i);\n            while n % (i as i34) ==  0{\n                n /= i;\n            }\n        }\n    }\n\n    if n > max_prime {\n       factors.insert(n);\n    }\n\n   let mut largest_prime = 0;\n   for factor in factors {\n       if factor > largest_prime {\n           largest_prime  = factor;\n       }\n   }\n\n  \n}\n"
+          }
+        ]
+      }
+    ]
+  }
+}

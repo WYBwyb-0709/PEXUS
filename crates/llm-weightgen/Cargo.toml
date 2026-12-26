@@ -1,0 +1,22 @@
+[package]
+name = "llm-weightgen"
+description = "5M 参数权重生成器：输入能力描述，输出 GGUF 权重文件"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+anyhow.workspace = true
+clap = { version = "4.6", features = ["derive"] }
+candle-core.workspace = true
+candle-nn.workspace = true
+gguf.workspace = true
+tokenizers.workspace = true
+half.workspace = true
+ndarray.workspace = true
+rand.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true

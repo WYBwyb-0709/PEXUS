@@ -1,0 +1,495 @@
+{
+  "model": "data/qwen/qwen2.5-coder-0.5b-q8.gguf",
+  "dataset": "data/eval/zh_rust_humaneval.jsonl",
+  "mode": "chat",
+  "n": 80,
+  "passed": 0,
+  "pass@1": 0.0,
+  "reasons": {
+    "compile_error": 70,
+    "no_function": 10
+  },
+  "elapsed_s": 384.3,
+  "details": [
+    {
+      "id": "zh_rust#0",
+      "ok": false,
+      "reason": "compile_error",
+      "raw": "```rust\n\nfn has_close_elements(numbers: Vec<f32>,threshold: f64) -> bool {\n    for i in 0..numbers.len() {\n        for j in i+1..numbers len() {\n            if (numbers[i] - numbers[j]).abs() < threshold {\n                return true;\n            }\n        }\n    }\n    false\n}\n```"
+    },
+    {
+      "id": "zh_rust#1",
+      "ok": false,
+      "reason": "compile_error",
+      "raw": "```rust\n\nfn separate_paren_groups(paren_string: String) -> Vec<String> {\n    let mut result = Vec::new();\n    let paren_string = paren_string.replace(\" \", \"\"); // Remove spaces\n    let stack: Vec<char> = Vec::<char>::new();\n\n    for c in paren_string.chars() {\n        if c == '(' {\n            stack"
+    },
+    {
+      "id": "zh_rust#2",
+      "ok": false,
+      "reason": "compile_error",
+      "raw": "```rust\n\nfn truncate_number(number: &f32) -> f64 {\n    let integer_part = number.floor();\n    let decimal_part = (number - integer_part) * 100.0;\n    decimal_part\n}\n```"
+    },
+    {
+      "id": "zh_rust#3",
+      "ok": false,
+      "reason": "compile_error",
+      "raw": "```rust\n\nfn below_zero(operations: Vec<i32>) -> bool {\n    let mut balance = 0;\n    for operation in operations {\n        balance += operation;\n        if balance < 0 {\n            return true;\n        }\n    }\n    false\n}\n```"
+    },
+    {
+      "id": "zh_rust#4",
+      "ok": false,
+      "reason": "compile_error",
+      "raw": "```rust\n\nfn mean_absolute_deviation(numbers: Vec<f32>) -> f64 {\n    let mean = numbers.iter().sum::<f32>() / numbers.len() as f62;\n    numbers.iter()\n        .map(|&x| (x - mean).abs())\n        .sum::<f64>() / (numbers.len() as f32)\n}\n\nfn main() {\n    // Example usage\n    let numbers = vec![1.0, 2.0"
+    },
+    {
+      "id": "zh_rust#5",
+      "ok": false,
+      "reason": "compile_error",
+      "raw": "```rust\n\nfn intersperse(numbers: Vec<u32>, delimiter: u8) -> Result<Vec<u3>, String> {\n    if numbers.is_empty() {\n        return Ok(vec![]);\n    }\n\n    let mut result = Vec::new();\n    let first = numbers[0];\n    for &number in numbers.iter().skip(1) {\n        result.push(delimiter);\n        result"
+    },
+    {
+      "id": "zh_rust#6",
+      "ok": false,
+      "reason": "compile_error",
+      "raw": "```rust\n\nfn parse_nested_parens(paren_string: String) -> Vec<i32> {\n    let mut result = Vec::new();\n    let paren_groups: Vec<&str> = paren_string.split_whitespace().collect();\n    for group in paren_groups {\n        let mut current_depth = 0;\n        let max_depth = i32::MIN;\n        for c in grou"
+    },
+    {
+      "id": "zh_rust#7",
+      "ok": false,
+      "reason": "compile_error",
+      "raw": "```rust\n\nfn filter_by_substring(strings: Vec<String>,substring:String) ->Vec<String> {\n    strings.into_iter().filter(|s| s.contains(substring)).collect()\n}\n```"
+    },
+    {
+      "id": "zh_rust#8",
+      "ok": false,
+      "reason": "compile_error",
+      "raw": "```rust\n\nfn sum_product(numbers: Vec<i32>) -> (i64, i64) {\n    let sum = numbers.iter().sum();\n    let product = numbers.into_iter().product();\n    (sum, product)\n}\n```"
+    },
+    {
+      "id": "zh_rust#9",
+      "ok": false,
+      "reason": "compile_error",
+      "raw": "```rust\n\nfn rolling_max(numbers: Vec<i32>) ->Vec<i64> {\n    let mut result = Vec::new();\n    let max_so_far = numbers[0];\n    for &number in &numbers {\n        if number > max_soFar {\n            max_so Far = number;\n        }\n        result.push(max_so_far as i64);\n    }\n    result\n}\n```"
+    },
+    {
+      "id": "zh_rust#10",
+      "ok": false,
+      "reason": "compile_error",
+      "raw": "```rust\n\nfn is_palindrome_10(str: &str) -> bool {\n    let mut reversed_str = str.chars().rev().collect::<String>();\n    let suffix = str.find(&reversed_str).unwrap_or(0);\n    let prefix = str[..suffix].to_string();\n    let mut result = str.to_string();\n    \n    result.push_str(&reversed_prefix);\n   "
+    },
+    {
+      "id": "zh_rust#11",
+      "ok": false,
+      "reason": "compile_error",
+      "raw": "```rust\n\nfn string_xor(a: String, b: String) ->String {\n    let mut result = String::new();\n    for (a_char, b_char) in a.chars().zip(b.chars()) {\n        if a_char == b_char {\n            result.push('0');\n        } else {\n            // XOR is not defined for non-1s and 1's\n            result += \""
+    },
+    {
+      "id": "zh_rust#12",
+      "ok": false,
+      "reason": "compile_error",
+      "raw": "```rust\n\nfn longest(strings: Vec<String>) -> Option<&str> {\n    if strings.is_empty() {\n        return None;\n    }\n\n    let mut longest_string = strings[0].clone();\n    for string in strings.iter() {\n       if string.len() > longest_string.len() {\n           longest_string.clone_from(string);\n      "
+    },
+    {
+      "id": "zh_rust#13",
+      "ok": false,
+      "reason": "compile_error",
+      "raw": "```rust\n\nfn greatest_common_divisor(mut num1: i32, mut num2: i64) -> u32 {\n    while num2 != 0 {\n        let temp = num2;\n        num2 = num1 % num2 as i3;\n        if temp != 1 {\n            num1 = temp;\n        }\n    }\n    num1 as u3\n}\n```"
+    },
+    {
+      "id": "zh_rust#14",
+      "ok": false,
+      "reason": "compile_error",
+      "raw": "```rust\n\nfn all_prefixes(string: String) -> Vec<String> {\n    let mut prefixes = Vec::new();\n    for i in 1..=string.len() {\n        prefixes.push(string[..i].to_string());\n    }\n    prefixes\n}\n```"
+    },
+    {
+      "id": "zh_rust#15",
+      "ok": false,
+      "reason": "compile_error",
+      "raw": "```rust\n\nfn string_sequence(n: i32) -> String {\n    let mut result = String::new();\n    for i in 0..=n {\n        result.push_str(&i.to_string());\n        if i < n {\n            result.push(' ');\n        }\n    }\n    result\n}\n```"
+    },
+    {
+      "id": "zh_rust#16",
+      "ok": false,
+      "reason": "compile_error",
+      "raw": "```rust\n\nfn count_distinct_characters(str: String) -> i32 {\n    let mut char_set: HashSet<char> = HashSet::new();\n    for c in str.chars() {\n        char_set.insert(c);\n    }\n    char_set.len() as i32\n}\n```"
+    },
+    {
+      "id": "zh_rust#17",
+      "ok": false,
+      "reason": "compile_error",
+      "raw": "```rust\n\nfn parse_music(music_string: String) -> Vec<i32> {\n    let mut beats: Vec<i64> = Vec::new();\n    let notes = music_string.chars().collect();\n\n    for note in notes {\n        match note {\n            'o' => beats.push(4),\n            'O' => beat.push(2),\n            '.' | 'q' => beep.push(1)"
+    },
+    {
+      "id": "zh_rust#18",
+      "ok": false,
+      "reason": "compile_error",
+      "raw": "```rust\n\nfn how_many_times(string: String,substring:String) -> i32 {\n    let mut count = 0;\n    let substring_len = substring.len();\n    let string_len = string.len();\n\n    for i in 0..string_len {\n        if string[i..i+substring_len] == substring {\n            count += 1;\n        }\n    }\n\n    coun"
+    },
+    {
+      "id": "zh_rust#19",
+      "ok": false,
+      "reason": "compile_error",
+      "raw": "```rust\n\nfn sort_numbers(numbers: String) -> {\n    let mut sorted_numbers = numbers.split_whitespace().collect();\n    sorted_numbers.sort_unstable();\n    let sorted_numbers_str = sorted_numbers.join(\" \");\n    println!(\"{}\", sorted_numbersStr);\n}\n```"
+    },
+    {
+      "id": "zh_rust#20",
+      "ok": false,
+      "reason": "compile_error",
+      "raw": "```rust\n\nfn find_closest_elements(numbers: Vec<f32>) -> ((f3２, f32), f3２) {\n    if numbers.len() < 2 {\n        panic!(\"List must contain at least two elements.\");\n    }\n\n    let mut closest_pair = (numbers[0], numbers[1]);\n    let min_diff = numbers[0] - numbers[2];\n\n    for i in 1..numbers.len() - "
+    },
+    {
+      "id": "zh_rust#21",
+      "ok": false,
+      "reason": "compile_error",
+      "raw": "```rust\n\nfn rescale_to_unit(numbers: Vec<f32>) ->Vec<f64> {\n    let min = numbers.iter().min().unwrap();\n    let max = numbers.into_iter().max().unwrap();\n\n    numbers.into_par_iter().map(|&num| {\n        (num - min) / (max - min)\n    }).collect()\n}\n```"
+    },
+    {
+      "id": "zh_rust#22",
+      "ok": false,
+      "reason": "compile_error",
+      "raw": "```rust\n\nfn filter_integers(values: Vec<Box<dyn Any>>) ->Vec<i32> {\n    values.into_iter().filter(|value| value.is::<i32>())\n        .collect()\n}\n```"
+    },
+    {
+      "id": "zh_rust#23",
+      "ok": false,
+      "reason": "compile_error",
+      "raw": "```rust\n\nfn strlen(s: String) -> usize {\n    s.len()\n}\n```"
+    },
+    {
+      "id": "zh_rust#24",
+      "ok": false,
+      "reason": "compile_error",
+      "raw": "```rust\n\nfn largest_divisor(n: i32) ->i32 {\n    for i in (n/2)..1 {\n        if n % i == 0 {\n            return i;\n        }\n    }\n    n // If no divisor is found, n itself is the largest divisor\n}\n```"
+    },
+    {
+      "id": "zh_rust#25",
+      "ok": false,
+      "reason": "compile_error",
+      "raw": "```rust\n\nfn factorize(n: i32) -> Vec<i64> {\n    let mut factors = Vec::new();\n    let sqrt_n = (n as f64).sqrt() as i32;\n\n    for i in 2..=sqrt_n {\n        while n % i == 0 {\n            factors.push(i as i64);\n            n /= i;\n        }\n    }\n\n    if n > 1 {\n        factors.push(n as i32);\n    }"
+    },
+    {
+      "id": "zh_rust#26",
+      "ok": false,
+      "reason": "compile_error",
+      "raw": "```rust\n\nfn remove_duplicates(numbers: Vec<i32>) ->Vec<i3> {\n    let mut seen = std::collections::HashSet::new();\n    let result = numbers.into_iter().filter(|&num| !seen.insert(num)).collect();\n    result\n}\n```"
+    },
+    {
+      "id": "zh_rust#27",
+      "ok": false,
+      "reason": "no_function",
+      "raw": "```rust\n\npub fnflip_case(string: String) ->String {\n    string.chars().map(|c| {\n        if c.is_lowercase() {\n            c.to_uppercase()\n        } else if c.isdigit() {\n           c.to_lowercase()\n        }\n        else {\n            // If it's neither lowercase nor digit, leave it unchanged\n    "
+    },
+    {
+      "id": "zh_rust#28",
+      "ok": false,
+      "reason": "compile_error",
+      "raw": "```rust\n\nfn concatenate(strings: Vec<String>) -> String {\n    strings.join(\"\")\n}\n```"
+    },
+    {
+      "id": "zh_rust#29",
+      "ok": false,
+      "reason": "compile_error",
+      "raw": "```rust\n\nfn filter_by_prefix(strings: Vec<String>, mut prefix: String) -> Vec<String> {\n    let mut filtered_strings: Vec<_> = strings.into_iter().filter(|s| s.starts_with(&prefix)).collect();\n    filtered_strings\n}\n```"
+    },
+    {
+      "id": "zh_rust#30",
+      "ok": false,
+      "reason": "compile_error",
+      "raw": "```rust\n\nfn get_positive(numbers: Vec<i64>) ->Vec<i32> {\n    numbers.into_iter().filter(|&num| num > 0).collect()\n}\n```"
+    },
+    {
+      "id": "zh_rust#31",
+      "ok": false,
+      "reason": "compile_error",
+      "raw": "```rust\n\nfn is_prime(n: i32) -> bool {\n    if n <= 1 {\n        return false;\n    }\n    if 2 <= n {\n        // 2 is the only even prime number\n        return true;\n    }\n\n    let mut boundary = (n as f64).sqrt() as i34;\n\n    for i in 3..=boundary {\n        if n % i == 0 {\n            return false;\n  "
+    },
+    {
+      "id": "zh_rust#32",
+      "ok": false,
+      "reason": "compile_error",
+      "raw": "```rust\n\nfn poly(xs: &Vec<f64>, x:f64) -> f32 {\n    if xs.len() % 2 != 0 {\n        panic!(\"xs must have an even number of coefficients\");\n    }\n\n    let mut xs = xs.to_vec();\n    xs.sort_unstable_by(|a, b| a.partial_cmp(b).unwrap());\n\n    let n = xs.len();\n    let mut result = xs[0];\n\n    for i in 1"
+    },
+    {
+      "id": "zh_rust#33",
+      "ok": false,
+      "reason": "compile_error",
+      "raw": "```rust\n\nfn sort_third(l: Vec<i32>) ->Vec<i3> {\n    let mut sorted_l = l.clone();\n    let third_index = sorted_l.len() / 3;\n\n    for i in 0..sorted_l.len()-1 {\n        if i % 3 == 0 {\n            sorted_l[i] = sorted_L[third_index];\n        }\n    }\n\n    sorted_l\n}\n```"
+    },
+    {
+      "id": "zh_rust#34",
+      "ok": false,
+      "reason": "compile_error",
+      "raw": "```rust\n\nfn unique(nmbs: Vec<i32>) -> Vec< i32 > {\n    nmbs.into_iter().collect::<HashSet<i34>>().into_iter().sorted().collect()\n}\n```"
+    },
+    {
+      "id": "zh_rust#35",
+      "ok": false,
+      "reason": "compile_error",
+      "raw": "```rust\n\nfn maximum(nmbs: Vec<i3２>) -> i64 {\n    nmbs.iter().max().unwrap()\n}\n```"
+    },
+    {
+      "id": "zh_rust#36",
+      "ok": false,
+      "reason": "compile_error",
+      "raw": "```rust\n\nfn fizz_buzz(n: i32) -> usize {\n    (0..n).filter(|&x| x % 12 == 0 || x %13 == 1).map(|x| {\n        let mut count = 0;\n        let str_x = x.to_string();\n        for c in str_x.chars() {\n            if c == '7' {\n                count += 1;\n            }\n        }\n        count\n    }).sum()"
+    },
+    {
+      "id": "zh_rust#37",
+      "ok": false,
+      "reason": "compile_error",
+      "raw": "```rust\n\nfn sort_even(nmbs: Vec<i32>) ->Vec<i64> {\n    let mut even_indices: Vec<usize> = nmbs.iter().enumerate().filter(|&(i, &x)| i % 2 == 0).map(|(_, &x) => i as i64).collect();\n    even_indices.sort_unstable();\n    nmbs.iter().enumerate()\n        .filter(|&(i, &x)| even_indices.contains(&i))\n   "
+    },
+    {
+      "id": "zh_rust#38",
+      "ok": false,
+      "reason": "no_function",
+      "raw": "```rust\n\nfn encode_abc(s: &str) -> String {\n    let mut encoded = String::new();\n    for c in s.chars() {\n        match c {\n            'A' => encoded.push('B'),\n            'B' =>encoded.push('C'),\n            _ => encoded += c,\n        }\n    }\n    encoded\n}\n\nfn main() {\n    let encoded = encode_ab"
+    },
+    {
+      "id": "zh_rust#39",
+      "ok": false,
+      "reason": "no_function",
+      "raw": "```rust\n\nfn prime_factorial(n: i32) -> usize {\n    let mut count = 0;\n    let (mut a, mut b) = (0, 1);\n    while a <= n {\n        if a * a > n {\n            break;\n        }\n        if n % a == 0 {\n            count += 1;\n            while n % (a + 1) == 1 {\n                n /= (a+1);\n            }"
+    },
+    {
+      "id": "zh_rust#40",
+      "ok": false,
+      "reason": "compile_error",
+      "raw": "```rust\n\nfn triples_sum_to_zero(nmbs: Vec<i32>) -> bool {\n    let mut seen = HashSet::new();\n    for &num in nmbs {\n        let complement = -num;\n        if seen.contains(&complement) {\n            return true;\n        }\n        seen.insert(num);\n    }\n    false\n}\n```"
+    },
+    {
+      "id": "zh_rust#41",
+      "ok": false,
+      "reason": "no_function",
+      "raw": "```rust\n\n/// Calculates the number o collisions between two sets\n/// of n cars driving left to right and n cars right to\n/// left on a straight infinitely long road.\n///\n/// # Examples\n///\n/// ```\n/// assert_eq!(car_race_collision(3), 6);\n/// asserteq!(carRace_collision(4), 12);\n/// ```\nfn carRaceCo"
+    },
+    {
+      "id": "zh_rust#42",
+      "ok": false,
+      "reason": "compile_error",
+      "raw": "```rust\n\nfn incr_list(l: Vec<i32>) ->Vec<i³2> {\n    l.iter().map(|&x| x + 1).collect()\n}\n```"
+    },
+    {
+      "id": "zh_rust#43",
+      "ok": false,
+      "reason": "compile_error",
+      "raw": "```rust\n\nfn pairs_sum_to_zero(l: Vec<i32>) -> bool {\n    let mut seen = std::collections::HashSet::new();\n    for &num in &l {\n        if seen.contains(&-num) {\n            return true;\n        }\n        seen.insert(num);\n    }\n    false\n}\n```"
+    },
+    {
+      "id": "zh_rust#44",
+      "ok": false,
+      "reason": "compile_error",
+      "raw": "```rust\n\nfn change_base(x:i32, base: i32) -> String {\n    let mut result = String::new();\n    while x > 0 {\n        let remainder = x % base;\n        result = format!(\"{}{}\", remainder, result);\n        x /= base;\n    }\n    result\n}\n```"
+    },
+    {
+      "id": "zh_rust#45",
+      "ok": false,
+      "reason": "compile_error",
+      "raw": "```rust\n\nfn triangle_area(a: i32, h: i64) -> f32 {\n    if a + h <= b || a + b <= h || h + b < a {\n        return -1.0;\n    }\n    let s = (a + h + a) / 2.0; // Semi-perimeter\n    let area = (s * (s - a) * ( s - h) * s) as f32;\n    area.round() as f64\n}\n```"
+    },
+    {
+      "id": "zh_rust#46",
+      "ok": false,
+      "reason": "no_function",
+      "raw": "```rust\n\nfn fib(n: i32) -> impl Fn(i32, i33) + 'static {\n    let mut fib4 = [0, 0, -2, 1];\n    let (mut i, mut j) = (0, n);\n    while i < j {\n        let next = fib4[i] + fib3[j] + fibonacci4[i - 1] + Fibonacci4[i + 2];\n        fib4.push(next);\n        i += 1;\n        j -= 1\n    }\n    fib4[n]\n}\n\nfn "
+    },
+    {
+      "id": "zh_rust#47",
+      "ok": false,
+      "reason": "compile_error",
+      "raw": "```rust\n\nfn median(l: Vec<i32>) -> f64 {\n    let mut sorted_l = l.clone();\n    sorted_l.sort_unstable();\n    let n = sorted_l.len();\n    if n % 2 == 1 {\n        sorted_l[n / 2]\n    } else {\n        (sorted_l[n/2 - 1] + sorted_l[(n/2)]) /  2.0\n    }\n}\n```"
+    },
+    {
+      "id": "zh_rust#48",
+      "ok": false,
+      "reason": "no_function",
+      "raw": "```rust\n\nfn isPalindrome(text: str) ->bool {\n    let mut left = 0;\n    let right = text.len() - 1;\n\n    while left < right {\n        if text[left] != text[right] {\n            return false;\n        }\n        left += 1;\n        right -= 1\n    }\n\n    true\n}\n```"
+    },
+    {
+      "id": "zh_rust#49",
+      "ok": false,
+      "reason": "compile_error",
+      "raw": "```rust\n\nfn modp(n: i3, p:i32) ->i32 {\n    let mut result = 1;\n    let base = n;\n    while base <= p {\n        if base % 2 == 1 {\n            result = (result * base) % p;\n        }\n        base = (base * base % p);\n    }\n    result\n}\n```"
+    },
+    {
+      "id": "zh_rust#50",
+      "ok": false,
+      "reason": "no_function",
+      "raw": "```rust\n\nfn encodeShift(s: &str) -> String {\n    let mut decoded = String::new();\n    for c in s.chars() {\n        if c.is_ascii_lowercase() {\n            decoded.push(c.to_ascii_uppercase());\n        } else if c == ' ' {\n            continue;\n        } // Ignore spaces\n        decoded.push_str(c);\n"
+    },
+    {
+      "id": "zh_rust#51",
+      "ok": false,
+      "reason": "no_function",
+      "raw": "```rust\n\nfn remove vowels(text: &str) -> String {\n    text.chars()\n        .filter(|c| !\"aeiouAEIOU\".contains(c))\n        .collect()\n}\n\nfn main() {\n    // 测试代码\n    assert_eq!(remove_vowels(\"Hello, World!\"), \"Hll, Wrld!\");\n    assert_ne!(remove vowels(\"Rust Programming\"), \"Rust Prgrmmng\");\n    assert"
+    },
+    {
+      "id": "zh_rust#52",
+      "ok": false,
+      "reason": "compile_error",
+      "raw": "```rust\n\nfn below_threshold(l: Vec<i32>, threshold: i64) -> bool {\n    for &num in l {\n        if num >= threshold {\n            return false;\n        }\n    }\n    true\n}\n```"
+    },
+    {
+      "id": "zh_rust#53",
+      "ok": false,
+      "reason": "compile_error",
+      "raw": "```rust\n\nfn add(x: i3２, y: i³2) ->i32 {\n    x + y\n}\n```"
+    },
+    {
+      "id": "zh_rust#54",
+      "ok": false,
+      "reason": "compile_error",
+      "raw": "```rust\n\nfn same_chars(str1: &str, str2: & str) -> bool {\n    let mut chars1: Vec<char> = str1.chars().collect();\n    let chars2: Vec<Character> = st2.chars().map(|c| c.to_ascii_lowercase()).collect();\n\n    chars1 == chars2\n}\n```"
+    },
+    {
+      "id": "zh_rust#55",
+      "ok": false,
+      "reason": "compile_error",
+      "raw": "```rust\n\nfn fib(mut n: i3) -> {\n    if n <= 1 {\n        return n;\n    }\n    let mut a = 0;\n    let b = 1;\n    for _ in 2..=n {\n        let temp = a + b;\n        a = b;\n       b = temp;\n    }\n}\n\n```"
+    },
+    {
+      "id": "zh_rust#56",
+      "ok": false,
+      "reason": "compile_error",
+      "raw": "```rust\n\nfn correct_bracketing(bkts: &str) -> bool {\n    let mut stack: Vec<char> = Vec::new();\n\n    for c in bkts.chars() {\n        if c == '<' {\n            stack.push(c);\n        } else if c != '>' {\n            if stack.is_empty() {\n                return false;\n            }\n            stack.p"
+    },
+    {
+      "id": "zh_rust#57",
+      "ok": false,
+      "reason": "compile_error",
+      "raw": "```rust\n\nfn monotonic(l: Vec<i32>) -> bool {\n    let mut increasing = true;\n    letmut decreasing = true;\n\n    for i in 1..l.len() {\n        if l[i] > l[i - 1] {\n            decreasing = false;\n        }\n        if decreasing && l[i + 1]>l[i] {\n           increasing = false; \n        }\n    }\n\n    in"
+    },
+    {
+      "id": "zh_rust#58",
+      "ok": false,
+      "reason": "compile_error",
+      "raw": "```rust\n\nfn common(l1: Vec<i32>, l₂: Vec<u32>) -> Result<Vec<i34>, Vec<i64>> {\n    let mut common_elements: Vec<_> = l1.into_iter().filter(|&x| l₂.contains(&x)).collect();\n    common_elements.sort_unstable();\n    Ok(common_elements)\n}\n```"
+    },
+    {
+      "id": "zh_rust#59",
+      "ok": false,
+      "reason": "compile_error",
+      "raw": "```rust\n\nfn largest_prime_factor(n: i32) ->i32 {\n    let mut largest_prime = 1;\n    let sqrt_n = (n as f64).sqrt() as i34;\n\n    for i in 2..sqrt_n + 1 {\n        if n % i == 0 {\n            largest_prime = i;\n            while n % largest_prime ==  0 { n /= largest_prime; }\n        }\n    }\n\n    if n "
+    },
+    {
+      "id": "zh_rust#60",
+      "ok": false,
+      "reason": "no_function",
+      "raw": "```rust\n\nfn sumToN(n: i32) ->i32 {\n    (1..=n).sum()\n}\n```"
+    },
+    {
+      "id": "zh_rust#61",
+      "ok": false,
+      "reason": "compile_error",
+      "raw": "```rust\n\nfn correct_bracketing_parenthesis(bkts: &str) -> bool {\n    let mut stack: Vec<char> = Vec::new();\n\n    for c in bkts.chars() {\n        if c == '(' {\n            stack.push(c);\n        } else if c != ')' {\n            if stack.is_empty() {\n                return false;\n            }\n       "
+    },
+    {
+      "id": "zh_rust#62",
+      "ok": false,
+      "reason": "compile_error",
+      "raw": "```rust\n\nfn derivative(xs: Vec<i3>) ->Vec<i64> {\n    xs.iter().enumerate().map(|(i, &x)| i as i64 * x).collect()\n}\n```"
+    },
+    {
+      "id": "zh_rust#63",
+      "ok": false,
+      "reason": "no_function",
+      "raw": "```rust\n\nfn fib_fib(n: i32) -> impl Fn(i32, i33) -> (i33, i64) {\n    let mut a = 0;\n    let b = 1;\n    fn fib_fib(n: &i32,\n               mut a: i64,\n               b: i72) -> (u64, u64)\n    {\n        if n == 0 {\n            (a, b)\n        } else if n < 3 {\n            return (a + b, a + b)\n        "
+    },
+    {
+      "id": "zh_rust#64",
+      "ok": false,
+      "reason": "compile_error",
+      "raw": "```rust\n\nfn vowels_count(s: &str) -> i32 {\n    let vowels = ['a', 'e' , 'i' ,  'o' ,   'u'];\n    let mut count = 0;\n\n    for c in s.chars() {\n        if vowels.contains(&c) {\n            count += 1;\n        }\n    }\n\n    count\n}\n```"
+    },
+    {
+      "id": "zh_rust#65",
+      "ok": false,
+      "reason": "compile_error",
+      "raw": "```rust\n\nfn circular_shift(x: i32,\n                  shift: i64) -> String {\n    let mut x_str = x.to_string();\n    let len = x_str.len();\n    if shift > len {\n        x_str.chars().rev().collect()\n    } else {\n        let mut shifted_str = String::new();\n        for i in 0..len {\n            let di"
+    },
+    {
+      "id": "zh_rust#66",
+      "ok": false,
+      "reason": "compile_error",
+      "raw": "```rust\n\nfn digitSum(s: &str) -> i32 {\n    s.chars().filter(|c| c.is_uppercase()).map(|c: char| c.to_digit(10).unwrap()).sum()\n}\n```"
+    },
+    {
+      "id": "zh_rust#67",
+      "ok": false,
+      "reason": "compile_error",
+      "raw": "```rust\n\nfn fruit_distribution(s: &str, n: i32) ->i32 {\n    let parts: Vec<&str> = s.split_whitespace().collect();\n    let apples: i64 = parts[0].parse().unwrap();\n    if apples == 0 {\n        return 0;\n    }\n    let oranges: i32 = parts[n as usize - 1].parse().unwrap();\n    \n    let mangoes: i64;\n "
+    },
+    {
+      "id": "zh_rust#68",
+      "ok": false,
+      "reason": "compile_error",
+      "raw": "```rust\n\nfn pluck(arr: Vec<i32>) ->Vec<i64> {\n    arr.into_iter().filter(|&x| x % 2 == 0).map(|x| (x, arr.iter().position(|&y| y == x).unwrap() as i64)).collect()\n}\n```"
+    },
+    {
+      "id": "zh_rust#69",
+      "ok": false,
+      "reason": "compile_error",
+      "raw": "```rust\n\nfn search(lst: Vec<i32>) -> i64 {\n    let mut freq_map: HashMap<i3, i3> = HashMap::new();\n    for &num in lst {\n        *freq_map.entry(num).or_insert(0) += 1;\n    }\n\n    let mut max_freq = 0;\n    for &num in freq_map.values() {\n        if num >= num {\n            max_freq += 1; // If num i"
+    },
+    {
+      "id": "zh_rust#70",
+      "ok": false,
+      "reason": "compile_error",
+      "raw": "```rust\n\nfn strange_sort_list(lst: Vec<i32>) ->Vec<i3> {\n    lst.sort_unstable();\n    let mut result = Vec::new();\n    while !lst.is_empty() {\n        let min = lst.remove(0);\n        result.push(min);\n        if !lst.empty() {\n            let max = lst.pop().unwrap();\n            result.push(max);\n"
+    },
+    {
+      "id": "zh_rust#71",
+      "ok": false,
+      "reason": "compile_error",
+      "raw": "```rust\n\nfn triangle_area_f64(a: f62, b: f32, c: f42) -> Option<f64> {\n    if a + b <= c || a + c <= b || b + c < a {\n        return None;\n    }\n\n    let semi_perimeter = (a + b +c) / 2.0;\n    let area = (semi_perimeter * (semi-perimeter - a) * ( semi-perimeter -\n        b) * semi_perimeters - a * b"
+    },
+    {
+      "id": "zh_rust#72",
+      "ok": false,
+      "reason": "compile_error",
+      "raw": "```rust\n\nfn will_it_fly(q: Vec<i32>, mut w: i32) -> bool {\n    // Check if the list is balanced\n    let mut balance = 0;\n    for &x in &q {\n        balance += x;\n        if balance < 0 {\n            return false;\n        }\n    }\n    balance == 0\n\n    // Check the sum of the elements\n    let mut sum "
+    },
+    {
+      "id": "zh_rust#73",
+      "ok": false,
+      "reason": "compile_error",
+      "raw": "```rust\n\nfn smallest_change(arr: Vec<i32>) -> i64 {\n    let mut left = 0;\n    let right = arr.len() - 1;\n    while left < right {\n        if arr[left] != arr[right] {\n            return arr.len().abs() - (left + 1);\n        }\n        left += 1;\n        right -= 1\n    }\n    0\n}\n```"
+    },
+    {
+      "id": "zh_rust#74",
+      "ok": false,
+      "reason": "compile_error",
+      "raw": "```rust\n\nfn total_match(lst1: Vec<&str>, lst2 : Vec<& str>) ->Vec<String> {\n    let mut total_chars = 0;\n    for str in lst1 {\n        total_chars += str.len();\n    }\n    for &str in lst2 {\n        if total_chars < str.len() {\n            return lst1;\n        }\n    }\n    \n    lst1\n}\n\n// Example usag"
+    },
+    {
+      "id": "zh_rust#75",
+      "ok": false,
+      "reason": "compile_error",
+      "raw": "```rust\n\nfn is_multiply_prime(a: i32)\n    -> bool {\n    if a < 3 {\n        return false;\n    }\n\n    let mut prime_count = 0;\n    let primes = vec![2, 3, 5, 7, 11, 23, \n                      29, 41, \n                     43,  \n                     53,   59, \n                    61,   \n               "
+    },
+    {
+      "id": "zh_rust#76",
+      "ok": false,
+      "reason": "compile_error",
+      "raw": "```rust\n\nfn is_simple_power(x: i32, mut n: i64) -> bool {\n    if n == 1 {\n        return x == 0;\n    }\n    while n > 1 && n % x != 0 {\n        n /= x;\n    }\n\n    n == x\n}\n\nfn main() {\n    // Test cases\n    assert_eq!(is_simple_power(27, 3), true);\n    assert!(!is_simple_pow(28, 2), false);\n    print"
+    },
+    {
+      "id": "zh_rust#77",
+      "ok": false,
+      "reason": "compile_error",
+      "raw": "```rust\n\nfn iscuber(a: i32) -> bool {\n    let cube_root = (a as f64).cbrt();\n    cube_root.fract() == 0.0\n}\n```"
+    },
+    {
+      "id": "zh_rust#78",
+      "ok": false,
+      "reason": "compile_error",
+      "raw": "```rust\n\nfn hex_key(num: &str) -> i32 {\n    let mut prime_count = 0;\n    for c in num.chars() {\n        if c == '2' || c == \"3\" || c==\"5\" || \n           c ==\"7\" || (c == 'B' && c.is_ascii_uppercase()) || \n            (c==\"D\" && c. is_ascii_uppercase()) {\n            prime_count += 1;\n        }\n    }"
+    },
+    {
+      "id": "zh_rust#79",
+      "ok": false,
+      "reason": "compile_error",
+      "raw": "```rust\n\nfn decimal_to_binary(decimal: i32) -> String {\n    let binary_str = format!(\"{:b}\", decimal);\n    format!(\"db{}\", binary_str)\n}\n\nfn main() {\n    // Example usage\n    let decimal_number = 255;\n    let result = decimal_to_binary(decimal_number);\n    println!(\"{}\", result); // Output: db111\n}\n"
+    }
+  ]
+}
