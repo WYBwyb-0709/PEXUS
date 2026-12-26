@@ -47,7 +47,7 @@ norm 张量全 1，保证前向数值有限稳定。总长度补齐到 3 的倍�
 - 词表：`64×64 = 4096` 个 base64 二字符 pair token + `BOS(4096)` + `EOS(4097)`。
 - decoder-only Transformer：`dim=256, n_layers=4, n_heads=4, ffn_dim=512`，RMSNorm + 绝对位置编码 + SwiGLU + weight tying。
 - 输入：仅 `BOS` 触发 token。
-- 推理：滑窗整序列因果前向（win=128，与训练同构），逐 pair 自回归 argmax 输出，内存恒定。
+- 推理：块对齐整序列因果前向（起点 `pos/128*128`，win=128，与训练窗口严格同构），逐 pair 自回归 argmax 输出，内存恒定。
 - 训练：把 Core GGUF 的 base64 串作为逐 token 监督目标，AdamW + cross-entropy。
 
 ## 验收命令

@@ -136,6 +136,34 @@ else
   bad "缺少官模 GGUF 或 release 二进制"
 fi
 
+head_ "9. Pexus Socius：LLM 逐 token 输出权重字节协议"
+if [ -x target/release/pexus-socius ]; then
+  if ./target/release/pexus-socius core --out /tmp/doctor-pexus-core.gguf >/tmp/doctor-pexus.log 2>&1 \
+     && grep -q "前向验证: logits shape=" /tmp/doctor-pexus.log; then
+    ok "Core 权重加载并前向推理通过"
+  else
+    bad "Core 权重构建/前向失败"
+  fi
+  if [ -f data/pexus/pexus_generator.safetensors ]; then
+    ./target/release/pexus-socius generate \
+      --model data/pexus/pexus_generator.safetensors \
+      --out /tmp/doctor-pexus-out.b64 >/tmp/doctor-pexus-gen.log 2>&1
+    if [ "$(wc -c < /tmp/doctor-pexus-out.b64)" -eq 4140 ] \
+       && ./target/release/pexus-socius verify \
+            --input /tmp/doctor-pexus-out.b64 \
+            --out /tmp/doctor-pexus-from-llm.gguf >/tmp/doctor-pexus-verify.log 2>&1 \
+       && grep -q "协议验收通过" /tmp/doctor-pexus-verify.log; then
+      ok "LLM 输出 -> 解码 -> SHA256 -> 加载 -> 前向 协议验收通过"
+    else
+      bad "LLM 权重字节协议验收未通过（详见 /tmp/doctor-pexus-verify.log）"
+    fi
+  else
+    bad "缺少生成器权重 data/pexus/pexus_generator.safetensors"
+  fi
+else
+  bad "缺少 pexus-socius release 二进制"
+fi
+
 printf '\n────────────────────────────\n'
 printf '结果：\033[32m通过 %d\033[0m / \033[31m失败 %d\033[0m\n' "$PASS" "$FAIL"
 [ "$FAIL" -eq 0 ] || exit 1

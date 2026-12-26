@@ -10,7 +10,7 @@
 //!        blk.0.attn_q.weight     [8, 8]    F16
 //!        blk.0.attn_k.weight     [8, 8]    F16
 //!        blk.0.attn_v.weight     [8, 8]    F16
-//!        blk.0.attn_output.weight[8, 8]    F16
+//!        blk.0.attn_output.weight [8, 8]    F16
 //!        blk.0.ffn_gate.weight   [8, 16]   F16
 //!        blk.0.ffn_up.weight     [8, 16]   F16
 //!        blk.0.ffn_down.weight   [16, 8]   F16
@@ -166,7 +166,14 @@ pub fn core_bytes() -> Vec<u8> {
         ("llama.rope.freq_base".into(), MetaValue::Float32(10000.0)),
     ];
 
-    let tmp = std::env::temp_dir().join("pexus_socius_core_build.gguf");
+    use std::sync::atomic::{AtomicU64, Ordering};
+    static SEQ: AtomicU64 = AtomicU64::new(0);
+    let uniq = SEQ.fetch_add(1, Ordering::Relaxed);
+    let tmp = std::env::temp_dir().join(format!(
+        "pexus_socius_core_build_{}_{}.gguf",
+        std::process::id(),
+        uniq
+    ));
     write_gguf(&tmp, &tensors, &meta).expect("写 Core GGUF 失败");
     let mut bytes = std::fs::read(&tmp).expect("读 Core GGUF 失败");
     let _ = std::fs::remove_file(&tmp);
@@ -221,15 +228,15 @@ pub fn b64_decode(s: &str) -> Result<Vec<u8>> {
     for c in b.chunks_exact(4) {
         let v0 = b64_val(c[0]).ok_or_else(|| anyhow!("非法 base64 字符 {}", c[0] as char))?;
         let v1 = b64_val(c[1]).ok_or_else(|| anyhow!("非法 base64 字符 {}", c[1] as char))?;
-        let n = (v0 << 18) | (v1 << 12);
-        out.push((n >> 16) as u8);
+        out.push(((v0 << 2) | (v1 >> 4)) as u8);
         if c[2] != b'=' {
-            let x = b64_val(c[2]).ok_or_else(|| anyhow!("非法 base64 字符 {}", c[2] as char))?;
-            out.push(((n >> 8) | (x >> 4)) as u8);
-        }
-        if c[3] != b'=' {
-            let x = b64_val(c[3]).ok_or_else(|| anyhow!("非法 base64 字符 {}", c[3] as char))?;
-            out.push(((x & 0x0f) << 4) as u8);
+            let v2 = b64_val(c[2]).ok_or_else(|| anyhow!("非法 base64 字符 {}", c[2] as char))?;
+            out.push((((v1 & 0x0f) << 4) | (v2 >> 2)) as u8);
+            if c[3] != b'=' {
+                let v3 =
+                    b64_val(c[3]).ok_or_else(|| anyhow!("非法 base64 字符 {}", c[3] as char))?;
+                out.push((((v2 & 0x03) << 6) | v3) as u8);
+            }
         }
     }
     Ok(out)

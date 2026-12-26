@@ -10,6 +10,7 @@ verified_bridge/train 仅占很小比例。本脚本按任务分布重新配比�
 
 输出与 .tokens 等长的 .mask（u8，1=答案段计 loss，0=提示词段不计 loss）。
 """
+import hashlib
 import json
 import os
 import random
@@ -39,6 +40,51 @@ def enc(s):
     return TOK.encode(s, add_special_tokens=False).ids
 
 
+def norm(s):
+    return " ".join(s.lower().split()).strip()
+
+
+def h(s):
+    return hashlib.md5(norm(s).encode()).hexdigest()
+
+
+def eval_exclusions():
+    """真正读取评测集与独立测试集，构建规范化排除集合。"""
+    ex_ins, ex_out, ex_body = set(), set(), set()
+    for rel in ["data/sft/verified_bridge/val.jsonl", "data/sft/heldout_open_rust_500.jsonl"]:
+        p = os.path.join(WORKSPACE, rel)
+        if not os.path.exists(p):
+            continue
+        for line in open(p, encoding="utf-8"):
+            line = line.strip()
+            if not line:
+                continue
+            o = json.loads(line)
+            ins = (o.get("instruction") or "").strip()
+            out = (o.get("output") or "").strip()
+            ex_ins.add(h(ins))
+            ex_out.add(h(out))
+            body = ins.split("\n\n\n")[-1] if "\n\n\n" in ins else ins
+            if len(norm(body)) > 40:
+                ex_body.add(norm(body))
+    return ex_ins, ex_out, ex_body
+
+
+EX_INS, EX_OUT, EX_BODY = eval_exclusions()
+
+
+def is_eval(ins, ans):
+    """规范化精确 + 子串近似排除，避免大小写/空白差异导致的评测泄漏。"""
+    if h(ins) in EX_INS or h(ans) in EX_OUT:
+        return True
+    body = norm(ins.split("\n\n\n")[-1] if "\n\n\n" in ins else ins)
+    if body in EX_BODY:
+        return True
+    if len(body) > 40 and any(len(v) > 40 and (body in v or v in body) for v in EX_BODY):
+        return True
+    return False
+
+
 def load_pairs(rel):
     p = os.path.join(WORKSPACE, rel)
     if not os.path.exists(p):
@@ -56,6 +102,8 @@ def load_pairs(rel):
         ins = (o.get("instruction") or "").strip() if isinstance(o.get("instruction"), str) else ""
         inp = (o.get("input") or "").strip() if isinstance(o.get("input"), str) else ""
         if not isinstance(ans, str) or len(ans) <= 12:
+            continue
+        if is_eval(ins, ans):
             continue
         out.append((ins, inp, ans))
     return out

@@ -16,6 +16,7 @@ use crate::core::{b64_encode, core_bytes, B64_ALPHABET};
 
 pub const PAIR_VOCAB: usize = 4096; // 64 * 64
 pub const BOS: u32 = 4096;
+#[allow(dead_code)]
 pub const EOS: u32 = 4097;
 pub const VOCAB: usize = 4098;
 
@@ -130,6 +131,7 @@ impl Layer {
     }
 
     /// 单步增量前向（配 KV cache）：输入 [1,1,d]，返回 (输出, 新 k, 新 v)。
+    #[allow(dead_code)]
     fn step(
         &self,
         x: &Tensor,
@@ -242,6 +244,7 @@ impl ByteLM {
         Ok(linear(&x, &head)?)
     }
 
+    #[allow(dead_code)]
     pub fn new_cache(&self, dev: &Device) -> Result<KVCache> {
         let nh = self.cfg.n_heads;
         let hd = self.cfg.dim / nh;
@@ -255,11 +258,13 @@ impl ByteLM {
     }
 
     /// 预计算输出头（weight tying：tok_emb^T），生成期间只算一次。
+    #[allow(dead_code)]
     pub fn head_matrix(&self) -> Result<Tensor> {
         Ok(self.tok_emb.as_tensor().t()?.contiguous()?)
     }
 
     /// 单 token 增量前向，严格等价于整序列因果前向的最后一步。
+    #[allow(dead_code)]
     pub fn forward_step(
         &self,
         tok: u32,
@@ -284,6 +289,7 @@ impl ByteLM {
     }
 }
 
+#[allow(dead_code)]
 pub struct KVCache {
     k: Vec<Tensor>,
     v: Vec<Tensor>,
@@ -303,7 +309,42 @@ pub fn target_tokens() -> (Vec<u32>, String, Vec<u8>) {
     (toks, b64, bytes)
 }
 
-/// teacher forcing 全序列 argmax 精确率诊断（分窗前向，快速判断记忆程度）。
+/// 与 generate_b64 完全同构的滑窗，但喂真实 token（teacher forcing），
+/// 用于区分「滑窗分布不匹配」与「自回归级联误差」。
+pub fn teacher_accuracy_sliding(
+    m: &ByteLM,
+    n_pairs: usize,
+    dev: &Device,
+) -> Result<(usize, usize)> {
+    let (seq, _, _) = target_tokens();
+    let win = 128usize;
+    let mut ctx: Vec<u32> = vec![BOS];
+    let mut ok = 0usize;
+    for pos in 0..n_pairs {
+        let block_start = (pos / win) * win;
+        let inp = Tensor::from_vec(ctx[block_start..].to_vec(), (1, pos + 1 - block_start), dev)?;
+        let logits = m.forward(&inp, block_start)?;
+        let last = logits
+            .squeeze(0)?
+            .narrow(0, pos - block_start, 1)?
+            .squeeze(0)?;
+        let pred = last.argmax(D::Minus1)?.to_scalar::<u32>()? as usize;
+        let tgt = seq[pos + 1] as usize;
+        if pred == tgt {
+            ok += 1;
+        }
+        ctx.push(seq[pos + 1]); // 关键：喂真实 token
+    }
+    Ok((ok, n_pairs))
+}
+
+/// 块对齐窗口起点：0, win, 2*win, ...，与 generate_b64 的 (pos/win)*win 严格一致。
+/// 对 seq.len()=2071, win=128 → 0,128,...,2048（17 窗，覆盖全部 2070 个预测位置）。
+pub fn window_starts(seq_len: usize, win: usize) -> Vec<usize> {
+    (0..seq_len.saturating_sub(1)).step_by(win).collect()
+}
+
+/// teacher forcing 全序列 argmax 精确率诊断（块对齐窗口，与推理严格同构）。
 pub fn teacher_accuracy(
     m: &ByteLM,
     win: usize,
@@ -313,8 +354,7 @@ pub fn teacher_accuracy(
     let mut ok = 0usize;
     let mut total = 0usize;
     let mut first_err = None;
-    let mut s = 0;
-    while s + 1 < seq.len() {
+    for s in window_starts(seq.len(), win) {
         let len = win.min(seq.len() - 1 - s);
         let inp = Tensor::from_vec(seq[s..s + len].to_vec(), (1, len), dev)?;
         let logits = m.forward(&inp, s)?;
@@ -329,12 +369,12 @@ pub fn teacher_accuracy(
             }
             total += 1;
         }
-        s += len;
     }
     Ok((ok, total, first_err))
 }
 
-/// 训练生成器：滑窗 teacher forcing，绝对位置编码保证与自回归推理一致。
+/// 训练生成器：块对齐 teacher forcing，窗口起点与自回归推理严格同构，
+/// 无 EOS padding 污染 loss；绝对位置编码保证每个窗口的数值与推理一致。
 pub fn train(
     cfg: &Config,
     steps: usize,
@@ -344,38 +384,24 @@ pub fn train(
     dev: &Device,
 ) -> Result<(ByteLM, VarMap)> {
     let (seq, _, _) = target_tokens();
-    let max_start = seq.len().saturating_sub(win + 1);
-    if max_start == 0 {
+    let starts = window_starts(seq.len(), win);
+    if starts.is_empty() {
         return Err(anyhow!("序列过短，无法切窗"));
     }
     let mut vm = VarMap::new();
     let m = ByteLM::new_random(&mut vm, cfg, dev)?;
     let mut opt = AdamW::new_lr(vm.all_vars(), lr)?;
-    let starts: Vec<usize> = (0..=max_start).step_by(win).collect();
     let mut first_loss = 0.0f32;
     let mut last_loss = 0.0f32;
     for step in 0..steps {
-        let mut inp = Vec::with_capacity(batch * win);
-        let mut tgt = Vec::with_capacity(batch * win);
-        let mut pos_off = Vec::with_capacity(batch);
+        let mut total: Option<Tensor> = None;
         for k in 0..batch {
             let s = starts[(step * batch + k) % starts.len()];
             let len = win.min(seq.len() - 1 - s);
-            inp.extend_from_slice(&seq[s..s + len]);
-            tgt.extend_from_slice(&seq[s + 1..s + 1 + len]);
-            pos_off.push(s);
-            for _ in len..win {
-                inp.push(EOS);
-                tgt.push(EOS);
-            }
-        }
-        let inp_t = Tensor::from_vec(inp, (batch, win), dev)?;
-        let tgt_t = Tensor::from_vec(tgt, (batch, win), dev)?;
-        let mut total: Option<Tensor> = None;
-        for k in 0..batch {
-            let xi = inp_t.narrow(0, k, 1)?;
-            let ti = tgt_t.narrow(0, k, 1)?.flatten_all()?;
-            let logits = m.forward(&xi, pos_off[k])?;
+            let xi = Tensor::from_vec(seq[s..s + len].to_vec(), (1, len), dev)?;
+            let ti =
+                Tensor::from_vec(seq[s + 1..s + 1 + len].to_vec(), (1, len), dev)?.flatten_all()?;
+            let logits = m.forward(&xi, s)?;
             let l = candle_nn::loss::cross_entropy(&logits.squeeze(0)?.contiguous()?, &ti)?;
             total = Some(match total {
                 None => l,
@@ -404,8 +430,8 @@ pub fn train(
 }
 
 /// 纯自回归推理：仅输入触发 token BOS，逐 token 输出 base64 字符，无任何后处理。
-/// 采用与训练完全同构的滑窗整序列前向（win 长度因果注意力 + 绝对位置编码），
-/// 内存恒定 O(win)、无 KV cache 累积，且与 teacher forcing 前向数值一致。
+/// 采用与训练严格同构的块对齐窗口（起点 = pos/128*128，因果注意力上下文完全一致），
+/// 内存恒定 O(win)，消除连续滑窗带来的分布不匹配。
 pub fn generate_b64(m: &ByteLM, n_b64_chars: usize) -> Result<String> {
     let dev = Device::Cpu;
     let n_pairs = n_b64_chars / 2;
@@ -415,10 +441,10 @@ pub fn generate_b64(m: &ByteLM, n_b64_chars: usize) -> Result<String> {
     let (target, _, _) = target_tokens();
     let t0 = std::time::Instant::now();
     for pos in 0..n_pairs {
-        let len = ctx.len();
-        let pos_offset = pos + 1 - len; // ctx[0] 的绝对位置，与训练 pos_offset 语义一致
-        let inp = Tensor::from_vec(ctx.clone(), (1, len), &dev)?;
-        let logits = m.forward(&inp, pos_offset)?;
+        let block_start = (pos / win) * win;
+        let len = pos + 1 - block_start;
+        let inp = Tensor::from_vec(ctx[block_start..].to_vec(), (1, len), &dev)?;
+        let logits = m.forward(&inp, block_start)?;
         let last = logits.squeeze(0)?.narrow(0, len - 1, 1)?.squeeze(0)?;
         let id = last.argmax(D::Minus1)?.to_scalar::<u32>()? as usize;
         if id >= PAIR_VOCAB {
@@ -427,9 +453,6 @@ pub fn generate_b64(m: &ByteLM, n_b64_chars: usize) -> Result<String> {
         out.push(B64_ALPHABET[(id / 64) as usize] as char);
         out.push(B64_ALPHABET[(id % 64) as usize] as char);
         ctx.push(id as u32);
-        if ctx.len() > win {
-            ctx.remove(0);
-        }
         if (pos + 1) % 256 == 0 || pos + 1 == n_pairs {
             let ok = out
                 .as_bytes()
@@ -465,6 +488,6 @@ mod tests {
         assert_eq!(toks[0], BOS);
         assert_eq!(toks.len() - 1, b64.len() / 2);
         assert_eq!(b64.len(), bytes.len() / 3 * 4);
-        assert!(toks.iter().all(|&t| t < PAIR_VOCAB || t == BOS));
+        assert!(toks.iter().all(|&t| (t as usize) < PAIR_VOCAB || t == BOS));
     }
 }

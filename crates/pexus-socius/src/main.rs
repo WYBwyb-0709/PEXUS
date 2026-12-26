@@ -6,6 +6,14 @@
 //!   - `verify`   只接收 LLM 的输出字符串，解码 -> 写文件 -> SHA256 -> 加载 -> 前向
 //! `generate` 不含任何写 GGUF 的代码；GGUF 字节完全来自 LLM 输出 token 的解码。
 
+#![allow(
+    clippy::manual_div_ceil,
+    clippy::manual_is_multiple_of,
+    clippy::chunks_exact_to_as_chunks,
+    clippy::doc_lazy_continuation,
+    clippy::doc_overindented_list_items
+)]
+
 mod core;
 mod model;
 
@@ -62,6 +70,19 @@ enum Cmd {
         /// 输出文件（若省略则直接打印到 stdout，无换行）
         #[arg(short, long)]
         out: Option<PathBuf>,
+        #[arg(long, default_value_t = 256)]
+        dim: usize,
+        #[arg(long, default_value_t = 4)]
+        layers: usize,
+        #[arg(long, default_value_t = 4)]
+        heads: usize,
+        #[arg(long, default_value_t = 512)]
+        ffn: usize,
+    },
+    /// 诊断：teacher-forcing 精确率（判断是记忆不足还是自回归级联误差）
+    Diag {
+        #[arg(long, default_value = "data/pexus/pexus_generator.safetensors")]
+        model: PathBuf,
         #[arg(long, default_value_t = 256)]
         dim: usize,
         #[arg(long, default_value_t = 4)]
@@ -171,6 +192,32 @@ fn main() -> Result<()> {
                 }
                 None => print!("{b64}"),
             }
+        }
+        Cmd::Diag {
+            model: mp,
+            dim,
+            layers,
+            heads,
+            ffn,
+        } => {
+            let cfg = model::Config {
+                dim,
+                n_layers: layers,
+                n_heads: heads,
+                ffn_dim: ffn,
+                max_seq: 4096,
+            };
+            let (m, _vm) = model::ByteLM::load(&mp, &cfg, &dev)?;
+            let (ok, total, first_err) = model::teacher_accuracy(&m, 128, &dev)?;
+            println!(
+                "[pexus-socius] teacher-forcing 精确 {ok}/{total} ({:.3}%)，首个错误位置 {first_err:?}",
+                100.0 * ok as f64 / total as f64
+            );
+            let (sok, stotal) = model::teacher_accuracy_sliding(&m, 512, &dev)?;
+            println!(
+                "[pexus-socius] 同构滑窗 teacher 精确(前512) {sok}/{stotal} ({:.3}%)",
+                100.0 * sok as f64 / stotal as f64
+            );
         }
         Cmd::Verify { input, out } => {
             let b64 = std::fs::read_to_string(&input)?;
